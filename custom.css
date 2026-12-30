@@ -293,86 +293,29 @@ header#header.is-stuck > nav#navigation {
 }
 
 @media (max-width: 767px) {
-  header#header {
-    background-color: var(--lt-dark-surface, #111111);
-    border-block-end: 0;
+  /* Keep Shoptet Classic ums_mobile_header_v1--on cleanly white so dark logo & icons
+     stay crisp and never overlap or expand into a tall void. */
+  header#header,
+  header#header .navigation-wrapper,
+  header#header .header-top {
+    background-color: var(--lt-surface, #ffffff);
+    color: var(--lt-ink, #111111);
     min-block-size: 0;
-    padding: 0;
+    height: auto;
   }
 
-  header#header .navigation-wrapper {
-    background-color: var(--lt-dark-surface, #111111);
-    min-block-size: 0;
-    padding: 0;
+  header#header {
+    border-block-end: 1px solid var(--lt-border, #e4e4e7);
   }
 
   header#header .header-top {
-    background-color: var(--lt-dark-surface, #111111);
-    color: #ffffff;
-    min-block-size: 52px;
-    padding-block: 0.35rem;
-    padding-inline: 0.75rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
     border-block-end: 1px solid transparent;
     transition: border-color var(--lt-dur-fast) var(--lt-ease);
   }
 
-  header#header .header-top > * {
-    min-inline-size: 0;
-  }
-
-  header#header .site-name,
-  header#header .site-name a,
-  header#header .header-top a,
-  header#header .header-top button,
-  header#header .responsive-tools a,
-  header#header .responsive-tools button,
-  header#header .responsive-tools a::before,
-  header#header .responsive-tools button::before {
-    color: #ffffff;
-    fill: #ffffff;
-  }
-
   header#header .site-name img {
-    max-block-size: 32px;
+    max-block-size: 36px;
     inline-size: auto;
-  }
-
-  header#header .header-top .site-name {
-    flex: 1 1 auto;
-    margin-inline: 0.5rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  header#header .responsive-tools {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    flex-shrink: 0;
-    position: static;
-  }
-
-  header#header .responsive-tools a,
-  header#header .responsive-tools button {
-    position: relative;
-    min-inline-size: 40px;
-    min-block-size: 40px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    border: 0;
-  }
-
-  header#header .search {
-    background-color: var(--lt-surface, #ffffff);
-    padding: 0.5rem 0.75rem;
-    border-block-end: 1px solid var(--lt-border, #e4e4e7);
   }
 
   @container lt-header scroll-state(stuck: top) {
@@ -2686,7 +2629,7 @@ footer#footer .footer-bottom .js-cookies-settings {
 }
 
 /* 16. Cookie bar (.siteCookies--dark) & third-party widget safe zones
-    Higher specificity to override Shoptet default indigo #1A1937 bar.
+    Higher specificity to override Shoptet default indigo #1A1937 bar + inner wrapper.
     -------------------------------------------------------------------------- */
 body .siteCookies.siteCookies--dark,
 body .siteCookies.siteCookies--bottom.siteCookies--dark,
@@ -2696,9 +2639,23 @@ body .siteCookies.siteCookies--bottom {
   color: #ffffff;
   border-block-start: 1px solid var(--lt-dark-border);
   border-radius: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
   padding-block-end: max(var(--lt-space-3), env(safe-area-inset-bottom, 0px));
   box-shadow: var(--lt-shadow-modal);
   z-index: 1030;
+}
+
+body .siteCookies.siteCookies--dark .siteCookies__form,
+body .siteCookies.siteCookies--dark .siteCookies__wrap,
+body .siteCookies.siteCookies--dark .siteCookies__row,
+body .siteCookies.siteCookies--dark .siteCookies__content,
+body .siteCookies.siteCookies--dark > div,
+body .siteCookies.siteCookies--dark > form {
+  background: transparent;
+  background-color: transparent;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
 }
 
 body .siteCookies.siteCookies--dark a {
@@ -2706,8 +2663,19 @@ body .siteCookies.siteCookies--dark a {
   text-decoration: underline;
 }
 
+body .siteCookies.siteCookies--dark .siteCookies__button,
+body .siteCookies.siteCookies--dark button {
+  background-color: transparent;
+  border: 1px solid rgb(255 255 255 / 0.48);
+  border-radius: 0;
+  color: #ffffff;
+  min-block-size: 44px;
+}
+
 body .siteCookies.siteCookies--dark .js-cookiesConsentSubmit,
-body .siteCookies.siteCookies--dark .siteCookies__button--accept {
+body .siteCookies.siteCookies--dark .siteCookies__button--accept,
+body .siteCookies.siteCookies--dark button[value="all"],
+body .siteCookies.siteCookies--dark [data-testid="buttonCookiesAccept"] {
   background-color: var(--lt-buy, #15803d);
   border-color: var(--lt-buy, #15803d);
   border-radius: 0;
@@ -2717,7 +2685,9 @@ body .siteCookies.siteCookies--dark .siteCookies__button--accept {
 
 @media (hover: hover) and (pointer: fine) {
   body .siteCookies.siteCookies--dark .js-cookiesConsentSubmit:hover,
-  body .siteCookies.siteCookies--dark .siteCookies__button--accept:hover {
+  body .siteCookies.siteCookies--dark .siteCookies__button--accept:hover,
+  body .siteCookies.siteCookies--dark button[value="all"]:hover,
+  body .siteCookies.siteCookies--dark [data-testid="buttonCookiesAccept"]:hover {
     background-color: var(--lt-buy-hover, #146c34);
     border-color: var(--lt-buy-hover, #146c34);
   }
@@ -2727,7 +2697,7 @@ body .siteCookies.siteCookies--dark .js-cookiesConsentReject,
 body .siteCookies.siteCookies--dark .js-cookiesConsentSettings,
 body .siteCookies.siteCookies--dark .siteCookies__button--settings,
 body .siteCookies.siteCookies--dark .siteCookies__button--reject,
-body .siteCookies.siteCookies--dark button:not(.js-cookiesConsentSubmit) {
+body .siteCookies.siteCookies--dark [data-testid="buttonCookiesReject"] {
   background-color: transparent;
   border: 1px solid rgb(255 255 255 / 0.48);
   border-radius: 0;
