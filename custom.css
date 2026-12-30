@@ -220,6 +220,20 @@ nav#navigation .menu-level-2 .count,
 }
 
 .top-navigation-bar .top-navigation-contacts,
+.top-navigation-bar .top-navigation-menu,
+.top-navigation-bar .top-navigation-menu-trigger,
+.top-navigation-bar .top-navigation-tools,
+.top-navigation-bar .languagesMenu,
+.top-navigation-bar .languagesMenu__header,
+.top-navigation-bar .project-phone,
+.top-navigation-bar .top-nav-button-login {
+  background: transparent;
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.top-navigation-bar .top-navigation-contacts,
 .top-navigation-bar .top-navigation-tools {
   display: flex;
   align-items: center;
@@ -279,9 +293,86 @@ header#header.is-stuck > nav#navigation {
 }
 
 @media (max-width: 767px) {
+  header#header {
+    background-color: var(--lt-dark-surface, #111111);
+    border-block-end: 0;
+    min-block-size: 0;
+    padding: 0;
+  }
+
+  header#header .navigation-wrapper {
+    background-color: var(--lt-dark-surface, #111111);
+    min-block-size: 0;
+    padding: 0;
+  }
+
   header#header .header-top {
+    background-color: var(--lt-dark-surface, #111111);
+    color: #ffffff;
+    min-block-size: 52px;
+    padding-block: 0.35rem;
+    padding-inline: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
     border-block-end: 1px solid transparent;
     transition: border-color var(--lt-dur-fast) var(--lt-ease);
+  }
+
+  header#header .header-top > * {
+    min-inline-size: 0;
+  }
+
+  header#header .site-name,
+  header#header .site-name a,
+  header#header .header-top a,
+  header#header .header-top button,
+  header#header .responsive-tools a,
+  header#header .responsive-tools button,
+  header#header .responsive-tools a::before,
+  header#header .responsive-tools button::before {
+    color: #ffffff;
+    fill: #ffffff;
+  }
+
+  header#header .site-name img {
+    max-block-size: 32px;
+    inline-size: auto;
+  }
+
+  header#header .header-top .site-name {
+    flex: 1 1 auto;
+    margin-inline: 0.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  header#header .responsive-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-shrink: 0;
+    position: static;
+  }
+
+  header#header .responsive-tools a,
+  header#header .responsive-tools button {
+    position: relative;
+    min-inline-size: 40px;
+    min-block-size: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+  }
+
+  header#header .search {
+    background-color: var(--lt-surface, #ffffff);
+    padding: 0.5rem 0.75rem;
+    border-block-end: 1px solid var(--lt-border, #e4e4e7);
   }
 
   @container lt-header scroll-state(stuck: top) {
@@ -531,7 +622,14 @@ header#header #formSearchForm .btn {
   }
 }
 
-/* Primary navigation bar (desktop 44px, NO flex-wrap so .menu-helper works!) */
+/* Primary navigation bar (desktop 44px matte black #111111, NO flex-wrap so .menu-helper works!) */
+body nav#navigation,
+body nav#navigation .navigation-in,
+body nav#navigation .navigation-in.menu,
+body nav#navigation .navigation-in.menu ul.menu-level-1 {
+  background-color: var(--lt-dark-surface, #111111);
+}
+
 nav#navigation {
   background-color: var(--lt-dark-surface, #111111);
   border-block-end: 1px solid var(--lt-dark-border);
@@ -898,6 +996,16 @@ header#header #formSearchForm button[type="submit"],
   padding-block: var(--lt-space-4) var(--lt-space-3);
 }
 
+/* Critical: disable Bootstrap .row::before/.row::after clearfix pseudo-elements
+   which otherwise occupy Grid column 1 and push #carousel to the right 1/3! */
+.banners-row::before,
+.banners-row::after,
+.row.banners-row::before,
+.row.banners-row::after {
+  display: none;
+  content: none;
+}
+
 .banners-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -907,8 +1015,23 @@ header#header #formSearchForm button[type="submit"],
 
 @media (min-width: 992px) {
   .banners-row {
-    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    grid-template-columns: minmax(0, 945fr) minmax(280px, 453fr);
     align-items: stretch;
+  }
+
+  .banners-row > .col-sm-8,
+  .banners-row > .col-md-8,
+  .banners-row > .carousel-wrapper,
+  .banners-row > #carousel {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .banners-row > .col-sm-4,
+  .banners-row > .col-md-4,
+  .banners-row > .next-to-carousel-banners {
+    grid-column: 2;
+    grid-row: 1;
   }
 }
 
@@ -1580,6 +1703,37 @@ ul.shp-tabs > li.active > a,
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--lt-sale, #c81e1e);
+}
+
+/* Conversion green (#15803D) strictly on Buy / Add-to-cart CTAs (beat main-11.less specificity) */
+body .btn.btn-cart,
+body button.btn-cart,
+body a.btn-cart,
+body .btn.btn-conversion,
+body .add-to-cart .add-to-cart-button,
+body .products.products-block .p-tools .btn,
+body .products.products-block .p-tools .btn-cart,
+body .products.products-block .p-tools .btn-primary,
+body .products.products-block .p-tools .add-to-cart-button {
+  background-color: var(--lt-buy, #15803d);
+  border-color: var(--lt-buy, #15803d);
+  color: #ffffff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body .btn.btn-cart:hover,
+  body button.btn-cart:hover,
+  body a.btn-cart:hover,
+  body .btn.btn-conversion:hover,
+  body .add-to-cart .add-to-cart-button:hover,
+  body .products.products-block .p-tools .btn:hover,
+  body .products.products-block .p-tools .btn-cart:hover,
+  body .products.products-block .p-tools .btn-primary:hover,
+  body .products.products-block .p-tools .add-to-cart-button:hover {
+    background-color: var(--lt-buy-hover, #146c34);
+    border-color: var(--lt-buy-hover, #146c34);
+    color: #ffffff;
+  }
 }
 
 .products.products-block .p-tools .btn,
@@ -2501,6 +2655,14 @@ footer#footer .footer-newsletter .btn {
   }
 }
 
+footer#footer .container,
+footer#footer .container.footer-bottom,
+footer#footer .footer-bottom,
+footer#footer .footer-bottom-full-width {
+  background: transparent;
+  background-color: transparent;
+}
+
 footer#footer .footer-bottom,
 footer#footer .footer-bottom-full-width {
   display: flex;
@@ -2509,15 +2671,27 @@ footer#footer .footer-bottom-full-width {
   justify-content: space-between;
   gap: var(--lt-space-3);
   border-block-start: 1px solid var(--lt-dark-border);
-  padding-block-start: var(--lt-space-4);
+  padding-block: var(--lt-space-4);
   margin-block-start: var(--lt-space-6);
   font-size: 0.8125rem;
   color: var(--lt-dark-ink-muted, #d4d4d8);
 }
 
+footer#footer .footer-bottom a,
+footer#footer .footer-bottom .copyright,
+footer#footer .footer-bottom #signature,
+footer#footer .footer-bottom .js-cookies-settings {
+  color: var(--lt-dark-ink-muted, #d4d4d8);
+  background: transparent;
+}
+
 /* 16. Cookie bar (.siteCookies--dark) & third-party widget safe zones
+    Higher specificity to override Shoptet default indigo #1A1937 bar.
     -------------------------------------------------------------------------- */
-.siteCookies.siteCookies--dark {
+body .siteCookies.siteCookies--dark,
+body .siteCookies.siteCookies--bottom.siteCookies--dark,
+body .siteCookies.siteCookies--bottom {
+  background: var(--lt-dark-surface, #111111);
   background-color: var(--lt-dark-surface, #111111);
   color: #ffffff;
   border-block-start: 1px solid var(--lt-dark-border);
@@ -2527,12 +2701,13 @@ footer#footer .footer-bottom-full-width {
   z-index: 1030;
 }
 
-.siteCookies.siteCookies--dark a {
+body .siteCookies.siteCookies--dark a {
   color: #ffffff;
   text-decoration: underline;
 }
 
-.siteCookies.siteCookies--dark .js-cookiesConsentSubmit {
+body .siteCookies.siteCookies--dark .js-cookiesConsentSubmit,
+body .siteCookies.siteCookies--dark .siteCookies__button--accept {
   background-color: var(--lt-buy, #15803d);
   border-color: var(--lt-buy, #15803d);
   border-radius: 0;
@@ -2541,14 +2716,18 @@ footer#footer .footer-bottom-full-width {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .siteCookies.siteCookies--dark .js-cookiesConsentSubmit:hover {
+  body .siteCookies.siteCookies--dark .js-cookiesConsentSubmit:hover,
+  body .siteCookies.siteCookies--dark .siteCookies__button--accept:hover {
     background-color: var(--lt-buy-hover, #146c34);
     border-color: var(--lt-buy-hover, #146c34);
   }
 }
 
-.siteCookies.siteCookies--dark .js-cookiesConsentSettings,
-.siteCookies.siteCookies--dark .siteCookies__button--settings {
+body .siteCookies.siteCookies--dark .js-cookiesConsentReject,
+body .siteCookies.siteCookies--dark .js-cookiesConsentSettings,
+body .siteCookies.siteCookies--dark .siteCookies__button--settings,
+body .siteCookies.siteCookies--dark .siteCookies__button--reject,
+body .siteCookies.siteCookies--dark button:not(.js-cookiesConsentSubmit) {
   background-color: transparent;
   border: 1px solid rgb(255 255 255 / 0.48);
   border-radius: 0;
