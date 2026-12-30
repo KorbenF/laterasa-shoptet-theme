@@ -1,0 +1,171 @@
+/* ==========================================================================
+   LaTerasa — Design Tokens v3 (Sharp German Hardware / Max Conversion)
+   Architecture: Primitive -> Semantic -> Component
+   Palette: Pure White / Cool Studio Gray / Matte Black / Conversion Green / Signal Red
+   Typography: Archivo (headings) + IBM Plex Sans (body, prices, tabular specs)
+   Geometry: Sharp 0px corners, zero card shadows, crisp hairline dividers
+   Target: Shoptet Classic (template-11) + SK/CZ storefronts (EUR / CZK)
+
+   Verified WCAG 2.2 Contrast Pairs:
+   - #111111 on #FFFFFF = 18.88:1 (AAA) | on #F4F4F5 = 17.18:1 (AAA)
+   - #3F3F46 on #FFFFFF = 10.44:1 (AAA)
+   - #52525B on #FFFFFF =  7.73:1 (AAA) | on #F4F4F5 =  7.03:1 (AAA)
+   - #FFFFFF on #15803D =  5.02:1 (AA)  | #15803D on #FFFFFF = 5.02:1 (AA)
+   - #FFFFFF on #146C34 =  6.51:1 (AA)
+   - #FFFFFF on #C81E1E =  5.74:1 (AA)  | #C81E1E on #FFFFFF = 5.74:1 (AA)
+   - #FFFFFF on #A61B1B =  7.52:1 (AAA)
+   - #FFFFFF on #0A0A0A = 19.80:1 (AAA)
+   - #D4D4D8 on #0A0A0A = 13.40:1 (AAA)
+   - #4ADE80 on #0A0A0A = 11.36:1 (AAA)
+   - #F87171 on #0A0A0A =  7.16:1 (AAA)
+   - #92400E on #FFFFFF =  7.09:1 (AAA) | on #FFFBEB = 6.84:1 (AA)
+   - #A1A1AA on #FFFFFF =  2.56:1 (FAIL text — DECORATIVE ONLY!)
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     LAYER 1: PRIMITIVES (neutral cool grays, matte black, buy green, sale red)
+     ------------------------------------------------------------------------ */
+  /* Cool studio neutrals (legacy --lt-stone-* names aliased for compatibility) */
+  --lt-stone-0: #ffffff;
+  --lt-stone-100: #f4f4f5;
+  --lt-stone-150: #ececef;
+  --lt-stone-200: #e4e4e7;
+  --lt-stone-300: #d4d4d8;
+  /* DECORATIVE ONLY: hairline separators / disabled glyphs (2.56:1 on #FFF, never text!) */
+  --lt-stone-400: #a1a1aa;
+  /* Minimum safe muted text on #FFFFFF (7.73:1) and #F4F4F5 (7.03:1) */
+  --lt-stone-500: #52525b;
+  --lt-stone-600: #3f3f46;
+  --lt-stone-700: #27272a;
+
+  /* Matte black / charcoal */
+  --lt-graphite-800: #1f1f23;
+  --lt-graphite-900: #111111;
+  --lt-graphite-950: #0a0a0a;
+
+  /* Conversion Green (STRICTLY buy CTAs, cart add, in-stock status) */
+  --lt-buy: #15803d;
+  --lt-buy-hover: #146c34;
+  --lt-buy-soft: #ecfdf5;
+
+  /* Signal Red (STRICTLY % discounts, sale badges, Akcie nav link, errors) */
+  --lt-sale: #c81e1e;
+  --lt-sale-hover: #a61b1b;
+  --lt-sale-soft: #fef2f2;
+  --lt-sale-border: #fecaca;
+  --lt-sale-on-dark: #f87171;
+
+  /* Semantic status */
+  --lt-amber-700: #92400e;
+
+  /* Typography primitives (Archivo + IBM Plex Sans — full SK/CZ latin-ext) */
+  --lt-font-display: 'Archivo', 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --lt-font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Compact retail spacing scale (4px base grid) */
+  --lt-space-1: 0.25rem;   /*  4px */
+  --lt-space-2: 0.5rem;    /*  8px */
+  --lt-space-3: 0.75rem;   /* 12px */
+  --lt-space-4: 1rem;      /* 16px */
+  --lt-space-5: 1.25rem;   /* 20px */
+  --lt-space-6: 1.5rem;    /* 24px */
+  --lt-space-8: 2rem;      /* 32px */
+  --lt-space-10: 2.5rem;   /* 40px */
+
+  /* Flat hairline elevation (zero card drop shadows; sharp 0px geometry) */
+  --lt-shadow-stuck: 0 1px 0 var(--lt-border-strong);
+  --lt-shadow-menu: 0 12px 28px rgb(10 10 10 / 0.14);
+  --lt-shadow-modal: 0 24px 60px rgb(10 10 10 / 0.28);
+
+  /* Motion — crisp German-hardware tokens (Emil Kowalski strong curves) */
+  --lt-ease: cubic-bezier(0.23, 1, 0.32, 1);        /* strong ease-out for UI */
+  --lt-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);  /* crisp drawer decelerate */
+  --lt-dur-press: 120ms;  /* :active press feedback (100–160ms) */
+  --lt-dur-fast: 140ms;   /* micro state/color/hover enter */
+  --lt-dur-exit: 120ms;   /* fast exit (always quicker than enter) */
+  --lt-dur-med: 180ms;    /* popovers, mega-menu, subtle photo settle */
+  --lt-dur-drawer: 220ms; /* slide-in drawers & centered dialogs */
+
+  /* Layout */
+  --lt-container-max: 1320px;
+  --lt-container-pad: clamp(0.75rem, 2vw, 1.5rem);
+
+  /* Layering scale */
+  --lt-z-fab: 35;
+  --lt-z-header: 40;
+  --lt-z-mega: 50;
+  --lt-z-backdrop: 70;
+  --lt-z-drawer: 80;
+  --lt-z-modal: 90;
+
+  /* ------------------------------------------------------------------------
+     LAYER 2: SEMANTIC TOKENS
+     ------------------------------------------------------------------------ */
+  --lt-bg: var(--lt-stone-0);
+  --lt-surface: var(--lt-stone-0);
+  --lt-surface-subtle: var(--lt-stone-100);
+  --lt-surface-sand: var(--lt-stone-100);
+
+  --lt-ink: var(--lt-graphite-900);
+  --lt-ink-secondary: var(--lt-stone-600);
+  --lt-ink-muted: var(--lt-stone-500);
+  --lt-ink-decorative: var(--lt-stone-400); /* Borders/icons ONLY — never text */
+
+  --lt-dark-bg: var(--lt-graphite-950);
+  --lt-dark-surface: var(--lt-graphite-900);
+  --lt-dark-surface-alt: var(--lt-graphite-800);
+  --lt-dark-border: rgb(255 255 255 / 0.16);
+  --lt-dark-ink: #ffffff;
+  --lt-dark-ink-muted: #d4d4d8; /* 13.40:1 on #0A0A0A */
+
+  --lt-border: var(--lt-stone-200);
+  --lt-border-strong: var(--lt-stone-300);
+
+  /* Status */
+  --lt-warning: var(--lt-amber-700);
+
+  /* ------------------------------------------------------------------------
+     LAYER 3: COMPONENT TOKENS
+     ------------------------------------------------------------------------ */
+  /* Chrome & layout dimensions */
+  --lt-topbar-height: 32px;
+  --lt-header-height: 68px;
+  --lt-nav-height: 44px;
+  --lt-sticky-offset: calc(var(--lt-header-height) + var(--lt-nav-height));
+  --lt-filter-width: 260px;
+  --lt-cookie-offset: 0px;
+  --lt-widget-safe-offset: 5rem;
+  --lt-touch-min: 44px;
+
+  /* Compact retail rhythm */
+  --lt-section-pad-y: clamp(1.5rem, 2.5vw, 2.5rem); /* 24px -> 40px */
+  --lt-section-head-gap: var(--lt-space-4);          /* 16px */
+  --lt-grid-gap: var(--lt-space-5);                  /* 20px airy horizontal separation on borderless grid */
+  --lt-grid-gap-sm: var(--lt-space-3);               /* 12px mobile */
+
+  /* Buttons */
+  --lt-btn-height: 42px;
+  --lt-btn-height-sm: 36px;
+  --lt-btn-padding-y: 0.5rem;
+  --lt-btn-padding-x: 1rem;
+
+  /* Product / content cards (borderless, sharp 0px well) */
+  --lt-card-bg: var(--lt-surface);
+  --lt-card-well-bg: var(--lt-stone-100);
+
+  /* Form controls */
+  --lt-input-bg: var(--lt-surface);
+  --lt-input-border: var(--lt-stone-300);
+  --lt-input-height: 42px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --lt-dur-press: 0ms;
+    --lt-dur-fast: 120ms;
+    --lt-dur-exit: 90ms;
+    --lt-dur-med: 140ms;
+    --lt-dur-drawer: 150ms;
+  }
+}
