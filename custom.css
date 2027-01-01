@@ -7316,3 +7316,627 @@ body .products.products-block .p-bottom .p-tools {
     color: #ffffff !important;
   }
 }
+
+/* ==========================================================================
+   LaTerasa — Patch v9: Prototype Header Parity (px-exact for Shoptet 10px root)
+   Shoptet Classic main-11.less sets html { font-size: 10px }, which shrank
+   previous rem-based header rules to 62.5%. All desktop header metrics below
+   use explicit px values. Mobile (<= 767px) v8 fixed bar stays untouched.
+   ========================================================================== */
+
+/* Mobile guard: hide desktop-only JS parity nodes inside v8 fixed dark bar */
+@media (max-width: 767px) {
+  html body .lt-topbar-info,
+  html body .lt-search-icon,
+  html body .lt-cart-icon,
+  html body .lt-cart-zero-badge {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Desktop (>= 768px): Tier 1 Top Utility Bar, Tier 2 Main Row, Tier 3 Nav
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  /* Tier 1: Top Utility Bar (32px, #0A0A0A, crisp 12.5px text) */
+  html body .top-navigation-bar {
+    min-block-size: 32px !important;
+    background-color: #0a0a0a !important;
+    border-block-end: 1px solid rgba(255, 255, 255, 0.12) !important;
+    padding: 0 !important;
+  }
+
+  html body .top-navigation-bar .container {
+    box-sizing: border-box;
+    max-inline-size: 1320px !important;
+    min-block-size: 32px !important;
+    margin-inline: auto !important;
+    padding: 0 15px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+  }
+
+  html body .top-navigation-bar .container::before,
+  html body .top-navigation-bar .container::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  html body .top-navigation-bar .top-navigation-contacts {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    flex: 0 1 auto !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-inline-size: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  html body .top-navigation-bar .lt-topbar-info {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    white-space: nowrap !important;
+  }
+
+  html body .top-navigation-bar .lt-topbar-item {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    font-family: var(--lt-font-body) !important;
+    font-size: 12.5px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    color: #d4d4d8 !important;
+    white-space: nowrap !important;
+  }
+
+  html body .top-navigation-bar .lt-topbar-item svg {
+    inline-size: 13px !important;
+    block-size: 13px !important;
+    color: #d4d4d8 !important;
+    flex-shrink: 0 !important;
+  }
+
+  html body .top-navigation-bar .lt-topbar-sep {
+    display: inline-block !important;
+    inline-size: 1px !important;
+    block-size: 12px !important;
+    background-color: rgba(255, 255, 255, 0.22) !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Hide Shoptet oversized wireframe phone icon */
+  html body .top-navigation-bar .top-navigation-contacts .project-phone::before,
+  html body .top-navigation-bar .top-navigation-contacts .project-phone::after,
+  html body .top-navigation-bar .top-navigation-contacts > i,
+  html body .top-navigation-bar .top-navigation-contacts > span.icon,
+  html body .top-navigation-bar .top-navigation-contacts > svg:not(.lt-topbar-icon) {
+    display: none !important;
+    content: none !important;
+  }
+
+  html body .top-navigation-bar .project-phone,
+  html body .top-navigation-bar .project-phone span,
+  html body .top-navigation-bar .project-email,
+  html body .top-navigation-bar .project-email span {
+    font-family: var(--lt-font-body) !important;
+    font-size: 12.5px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    color: #d4d4d8 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  html body .top-navigation-bar .top-navigation-menu {
+    margin-inline-start: auto !important;
+    margin-inline-end: 0 !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    max-inline-size: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    padding: 0 !important;
+  }
+
+  html body .top-navigation-bar .top-navigation-menu-trigger {
+    display: none !important;
+  }
+
+  html body .top-navigation-bar .top-navigation-bar-menu {
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    position: static !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    width: auto !important;
+    height: auto !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  html body .top-navigation-bar .top-navigation-bar-menu > li {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    background: transparent !important;
+  }
+
+  html body .top-navigation-bar .top-navigation-bar-menu > li::before,
+  html body .top-navigation-bar .top-navigation-bar-menu > li::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  html body .top-navigation-bar .top-navigation-bar-menu > li > a {
+    font-family: var(--lt-font-body) !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.2 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    color: #d4d4d8 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    background: transparent !important;
+    text-decoration: none !important;
+  }
+
+  html body .top-navigation-bar .top-navigation-tools {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 0 0 16px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 16px !important;
+  }
+
+  html body .top-navigation-bar .top-nav-button-login,
+  html body .top-navigation-bar .top-nav-button-login span {
+    font-family: var(--lt-font-body) !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.2 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    color: #d4d4d8 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    background: transparent !important;
+    border: 0 !important;
+    min-block-size: 0 !important;
+    height: auto !important;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    html body .top-navigation-bar a:hover,
+    html body .top-navigation-bar .project-phone:hover,
+    html body .top-navigation-bar .project-phone:hover span,
+    html body .top-navigation-bar .top-navigation-bar-menu > li > a:hover,
+    html body .top-navigation-bar .top-nav-button-login:hover,
+    html body .top-navigation-bar .top-nav-button-login:hover span {
+      color: #ffffff !important;
+      text-decoration: underline !important;
+      text-underline-offset: 2px !important;
+    }
+  }
+
+  /* Tier 2: Main Header Row (68px, logo + wide 620px search + matte black cart) */
+  html body header#header .header-top {
+    box-sizing: border-box !important;
+    min-block-size: 68px !important;
+    max-inline-size: 1320px !important;
+    width: 100% !important;
+    margin-inline: auto !important;
+    padding: 10px 15px !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+  }
+
+  html body header#header .header-top > .site-name-wrapper,
+  html body header#header .header-top > .site-name,
+  html body header#header .site-name-wrapper,
+  html body header#header .site-name {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html body header#header .site-name img {
+    display: block !important;
+    height: 40px !important;
+    max-block-size: 40px !important;
+    width: auto !important;
+  }
+
+  html body header#header .header-top > .search,
+  html body header#header .search {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-inline-size: 260px !important;
+    max-inline-size: 620px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+
+  html body header#header #formSearchForm,
+  html body header#header #formSearchForm.search-form {
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: stretch !important;
+    inline-size: 100% !important;
+    height: 42px !important;
+    min-block-size: 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: #ffffff !important;
+    border: 1px solid #111111 !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+  }
+
+  html body header#header #formSearchForm fieldset {
+    display: flex !important;
+    align-items: stretch !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    min-inline-size: 0 !important;
+  }
+
+  html body header#header #formSearchForm input[type="search"],
+  html body header#header #formSearchForm input[type="text"],
+  html body header#header #formSearchForm .form-control {
+    flex: 1 1 auto !important;
+    min-inline-size: 0 !important;
+    height: 40px !important;
+    min-block-size: 40px !important;
+    padding: 0 14px !important;
+    font-family: var(--lt-font-body) !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    color: #111111 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  html body header#header #formSearchForm input[type="search"]::placeholder,
+  html body header#header #formSearchForm input[type="text"]::placeholder {
+    color: #52525b !important;
+    opacity: 1 !important;
+  }
+
+  html body header#header #formSearchForm button[type="submit"],
+  html body header#header #formSearchForm .btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    flex: 0 0 auto !important;
+    height: 40px !important;
+    min-block-size: 40px !important;
+    min-inline-size: 108px !important;
+    padding: 0 18px !important;
+    margin: 0 !important;
+    background-color: #111111 !important;
+    color: #ffffff !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    font-family: var(--lt-font-display) !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.03em !important;
+    text-transform: uppercase !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+  }
+
+  html body header#header #formSearchForm button[type="submit"]::before,
+  html body header#header #formSearchForm button[type="submit"]::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  html body header#header #formSearchForm .lt-search-icon {
+    display: block !important;
+    inline-size: 16px !important;
+    block-size: 16px !important;
+    color: #ffffff !important;
+    flex-shrink: 0 !important;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    html body header#header #formSearchForm button[type="submit"]:hover,
+    html body header#header #formSearchForm .btn:hover {
+      background-color: #27272a !important;
+    }
+  }
+
+  /* Desktop Cart Button: solid #111111, crisp SVG icon, green 0 badge, 0,00 € */
+  html body header#header .navigation-buttons {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+  }
+
+  html body header#header .navigation-buttons a.cart-count,
+  html body header#header .navigation-buttons a.btn.btn-icon.toggle-window.cart-count {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: auto !important;
+    height: 42px !important;
+    min-inline-size: 44px !important;
+    min-block-size: 42px !important;
+    padding: 0 14px 0 12px !important;
+    margin: 0 !important;
+    background-color: #111111 !important;
+    border: 1px solid #111111 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+  }
+
+  html body header#header .navigation-buttons a.cart-count.lt-cart-enhanced::before,
+  html body header#header .navigation-buttons a.cart-count.lt-cart-enhanced::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  html body header#header .navigation-buttons a.cart-count .lt-cart-icon {
+    display: block !important;
+    inline-size: 19px !important;
+    block-size: 19px !important;
+    color: #ffffff !important;
+    fill: none !important;
+    stroke: #ffffff !important;
+    flex-shrink: 0 !important;
+  }
+
+  html body header#header .navigation-buttons a.cart-count > i:empty,
+  html body header#header .navigation-buttons a.cart-count .cart-count-badge:empty,
+  html body header#header .navigation-buttons a.cart-count .lt-cart-zero-badge[hidden] {
+    display: none !important;
+  }
+
+  html body header#header .navigation-buttons a.cart-count > i:not(:empty),
+  html body header#header .navigation-buttons a.cart-count .cart-count-badge:not(:empty),
+  html body header#header .navigation-buttons a.cart-count .lt-cart-zero-badge:not([hidden]) {
+    position: static !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-inline-size: 20px !important;
+    block-size: 20px !important;
+    padding: 0 5px !important;
+    margin: 0 !important;
+    background-color: #15803d !important;
+    color: #ffffff !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    font-family: var(--lt-font-display) !important;
+    font-style: normal !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    font-variant-numeric: tabular-nums !important;
+    flex-shrink: 0 !important;
+  }
+
+  html body header#header .navigation-buttons a.cart-count .cart-price {
+    display: inline-block !important;
+    font-family: var(--lt-font-body) !important;
+    font-size: 13.6px !important;
+    font-weight: 700 !important;
+    line-height: 1.1 !important;
+    color: #ffffff !important;
+    min-inline-size: 74px !important;
+    text-align: end !important;
+    border-inline-start: 1px solid rgba(255, 255, 255, 0.18) !important;
+    padding-inline-start: 10px !important;
+    margin-inline-start: 2px !important;
+    font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    html body header#header .navigation-buttons a.cart-count:hover,
+    html body header#header .navigation-buttons a.btn.btn-icon.toggle-window.cart-count:hover {
+      background-color: #27272a !important;
+      border-color: #27272a !important;
+      color: #ffffff !important;
+    }
+  }
+
+  /* Tier 3: Full-width #111111 Primary Navigation Bar (44px, 13px/700 uppercase) */
+  html body header#header nav#navigation,
+  html body nav#navigation {
+    background-color: #111111 !important;
+    min-block-size: 44px !important;
+    border-block-end: 1px solid #27272a !important;
+  }
+
+  html body header#header nav#navigation .navigation-in,
+  html body header#header nav#navigation .navigation-in.menu,
+  html body nav#navigation .navigation-in,
+  html body nav#navigation .navigation-in.menu {
+    max-inline-size: 1320px !important;
+    min-block-size: 44px !important;
+    padding: 0 15px !important;
+  }
+
+  html body nav#navigation .navigation-in.menu ul.menu-level-1 {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html body nav#navigation .navigation-in.menu ul.menu-level-1 > li {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  html body nav#navigation .navigation-in.menu ul.menu-level-1 > li > a {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    min-block-size: 44px !important;
+    padding: 0 14px !important;
+    font-family: var(--lt-font-display) !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.2 !important;
+    text-transform: uppercase !important;
+    color: #ffffff !important;
+    border-block-end: 2px solid transparent !important;
+    white-space: nowrap !important;
+  }
+
+  html body nav#navigation .navigation-in.menu ul.menu-level-1 > li:first-child > a {
+    padding-inline-start: 0 !important;
+  }
+
+  /* Crisp SVG mask downward chevron on expandable parent items (e.g. GRILY) */
+  html body nav#navigation .navigation-in.menu ul.menu-level-1 > li.ext:not(.nav-manufacturers) > a::after {
+    content: '' !important;
+    display: inline-block !important;
+    inline-size: 12px !important;
+    block-size: 12px !important;
+    background-color: currentColor !important;
+    opacity: 0.78 !important;
+    flex-shrink: 0 !important;
+    -webkit-mask: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m4 6 4 4 4-4%22/%3E%3C/svg%3E') center / contain no-repeat !important;
+    mask: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m4 6 4 4 4-4%22/%3E%3C/svg%3E') center / contain no-repeat !important;
+    transition: transform 140ms ease !important;
+  }
+
+  html body nav#navigation .navigation-in.menu ul.menu-level-1 > li.ext:not(.nav-manufacturers):focus-within > a::after,
+  html body nav#navigation .navigation-in.menu ul.menu-level-1 > li.ext.exp:not(.nav-manufacturers) > a::after {
+    transform: rotate(180deg) !important;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    html body nav#navigation .navigation-in.menu ul.menu-level-1 > li.ext:not(.nav-manufacturers):hover > a::after {
+      transform: rotate(180deg) !important;
+    }
+  }
+
+  /* Right-aligned Signal Red AKCIE */
+  html body nav#navigation .navigation-in.menu ul.menu-level-1 > li.lt-nav-sale,
+  html body nav#navigation .navigation-in.menu ul.menu-level-1 > li:has(> a[href*="/akci"]),
+  html body nav#navigation .navigation-in.menu ul.menu-level-1 > li:has(> a[href*="/akce"]) {
+    order: 99 !important;
+    margin-inline-start: auto !important;
+  }
+
+  html body nav#navigation .navigation-in.menu ul.menu-level-1 > li.lt-nav-sale > a,
+  html body nav#navigation .navigation-in.menu ul.menu-level-1 > li:has(> a[href*="/akci"]) > a,
+  html body nav#navigation .navigation-in.menu ul.menu-level-1 > li:has(> a[href*="/akce"]) > a {
+    color: #f87171 !important;
+    padding-inline-end: 0 !important;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    html body nav#navigation .navigation-in.menu ul.menu-level-1 > li.lt-nav-sale > a:hover,
+    html body nav#navigation .navigation-in.menu ul.menu-level-1 > li:has(> a[href*="/akci"]) > a:hover,
+    html body nav#navigation .navigation-in.menu ul.menu-level-1 > li:has(> a[href*="/akce"]) > a:hover {
+      background-color: #1f1f23 !important;
+      color: #fca5a5 !important;
+      border-block-end-color: #f87171 !important;
+    }
+  }
+
+  /* Hide duplicate auto-appended Shoptet "Značky" item (replaced by "Značka Enders") */
+  html body nav#navigation .navigation-in.menu ul.menu-level-1 > li.nav-manufacturers {
+    display: none !important;
+  }
+
+  /* Overflow toggle ("Viac / Více") matched to 13px px scale */
+  html body nav#navigation .menu-helper > span {
+    min-block-size: 44px !important;
+    padding: 0 12px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em !important;
+    color: #d4d4d8 !important;
+  }
+}
+
+/* Tablet (768px-1024px): keep topbar on one row & icon-only cart */
+@media (min-width: 768px) and (max-width: 1024px) {
+  html body .top-navigation-bar .lt-topbar-extra {
+    display: none !important;
+  }
+
+  html body header#header .navigation-buttons a.cart-count,
+  html body header#header .navigation-buttons a.btn.btn-icon.toggle-window.cart-count {
+    padding: 0 10px !important;
+  }
+
+  html body header#header .navigation-buttons a.cart-count .cart-price {
+    display: none !important;
+    min-inline-size: 0 !important;
+    border-inline-start: 0 !important;
+    padding-inline-start: 0 !important;
+  }
+}
+
+/* Compact desktop & tablet nav sizing (768px-1199px) */
+@media (min-width: 768px) and (max-width: 1199px) {
+  html body nav#navigation .navigation-in.menu ul.menu-level-1 > li > a,
+  html body nav#navigation .menu-helper > span {
+    padding: 0 8px !important;
+    font-size: 12px !important;
+    letter-spacing: 0.01em !important;
+  }
+}

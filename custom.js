@@ -153,10 +153,198 @@
     }
   }
 
-  /* 5. Re-run safe idempotent enhancers on initial load & Shoptet AJAX updates */
+  /* 5. Prototype header parity enhancers (idempotent, checkout-safe) */
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var cartObserver = null;
+  var observedCartLink = null;
+  var cartSyncing = false;
+
+  function createSvgIcon(className, size, strokeWidth, builder) {
+    var svg = document.createElementNS(SVG_NS, 'svg');
+    if (className) svg.setAttribute('class', className);
+    svg.setAttribute('width', String(size));
+    svg.setAttribute('height', String(size));
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', String(strokeWidth));
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    builder(svg);
+    return svg;
+  }
+
+  function enhanceTopbarInfo() {
+    var contacts = document.querySelector('.top-navigation-bar .top-navigation-contacts');
+    if (!contacts || contacts.querySelector('.lt-topbar-info')) return;
+
+    var wrap = document.createElement('div');
+    wrap.className = 'lt-topbar-info';
+
+    var ship = document.createElement('span');
+    ship.className = 'lt-topbar-item';
+    ship.textContent = isCs ? 'Doprava zdarma nad 2\u00a0500\u00a0K\u010d' : 'Doprava zadarmo nad 99\u00a0\u20ac';
+    wrap.appendChild(ship);
+
+    var sep1 = document.createElement('span');
+    sep1.className = 'lt-topbar-sep lt-topbar-extra';
+    sep1.setAttribute('aria-hidden', 'true');
+    wrap.appendChild(sep1);
+
+    var dispatch = document.createElement('span');
+    dispatch.className = 'lt-topbar-item lt-topbar-extra';
+    dispatch.appendChild(createSvgIcon('lt-topbar-icon', 13, 2, function (svg) {
+      var circle = document.createElementNS(SVG_NS, 'circle');
+      circle.setAttribute('cx', '12');
+      circle.setAttribute('cy', '12');
+      circle.setAttribute('r', '9');
+      svg.appendChild(circle);
+      var path = document.createElementNS(SVG_NS, 'path');
+      path.setAttribute('d', 'M12 7v5l3 2');
+      svg.appendChild(path);
+    }));
+    var dispatchText = document.createElement('span');
+    dispatchText.textContent = isCs ? 'Expedice do 24\u00a0h' : 'Exped\u00edcia do 24\u00a0h';
+    dispatch.appendChild(dispatchText);
+    wrap.appendChild(dispatch);
+
+    var sep2 = document.createElement('span');
+    sep2.className = 'lt-topbar-sep';
+    sep2.setAttribute('aria-hidden', 'true');
+    wrap.appendChild(sep2);
+
+    contacts.insertBefore(wrap, contacts.firstChild);
+  }
+
+  function enhanceSearchBar() {
+    var input = document.querySelector('#formSearchForm input[type="search"]');
+    if (input) {
+      var placeholder = input.getAttribute('placeholder') || '';
+      if (/nap[i\u00ed][s\u0161]te|co hled[a\u00e1]te|\u010do h\u013ead[a\u00e1]te/i.test(placeholder)) {
+        input.setAttribute(
+          'placeholder',
+          isCs
+            ? 'Hledej gril, oh\u0159\u00edva\u010d nebo SKU (nap\u0159. 97126)...'
+            : 'H\u013eadaj gril, ohrieva\u010d alebo SKU (napr. 97126)...'
+        );
+      }
+    }
+
+    var submitBtn = document.querySelector('#formSearchForm button[type="submit"]');
+    if (submitBtn && !submitBtn.querySelector('.lt-search-icon')) {
+      var searchIcon = createSvgIcon('lt-search-icon', 16, 2.2, function (svg) {
+        var circle = document.createElementNS(SVG_NS, 'circle');
+        circle.setAttribute('cx', '11');
+        circle.setAttribute('cy', '11');
+        circle.setAttribute('r', '7');
+        svg.appendChild(circle);
+        var line = document.createElementNS(SVG_NS, 'line');
+        line.setAttribute('x1', '20');
+        line.setAttribute('y1', '20');
+        line.setAttribute('x2', '16.2');
+        line.setAttribute('y2', '16.2');
+        svg.appendChild(line);
+      });
+      submitBtn.insertBefore(searchIcon, submitBtn.firstChild);
+    }
+  }
+
+  function syncHeaderCart() {
+    if (isCheckoutPage() || cartSyncing) return;
+    var cartLink = document.querySelector('header#header .navigation-buttons a.cart-count');
+    if (!cartLink) return;
+
+    cartSyncing = true;
+    if (cartObserver && observedCartLink === cartLink) {
+      cartObserver.disconnect();
+    }
+
+    try {
+      var cartIcon = cartLink.querySelector('.lt-cart-icon');
+      if (!cartIcon) {
+        cartIcon = createSvgIcon('lt-cart-icon', 19, 2, function (svg) {
+          var w1 = document.createElementNS(SVG_NS, 'circle');
+          w1.setAttribute('cx', '9');
+          w1.setAttribute('cy', '20');
+          w1.setAttribute('r', '1.5');
+          svg.appendChild(w1);
+          var w2 = document.createElementNS(SVG_NS, 'circle');
+          w2.setAttribute('cx', '18');
+          w2.setAttribute('cy', '20');
+          w2.setAttribute('r', '1.5');
+          svg.appendChild(w2);
+          var path = document.createElementNS(SVG_NS, 'path');
+          path.setAttribute('d', 'M3 4h2.5l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7.5H6.2');
+          svg.appendChild(path);
+        });
+        cartLink.insertBefore(cartIcon, cartLink.firstChild);
+      }
+
+      if (!cartLink.classList.contains('lt-cart-enhanced')) {
+        cartLink.classList.add('lt-cart-enhanced');
+      }
+
+      var zeroBadge = cartLink.querySelector('.lt-cart-zero-badge');
+      if (!zeroBadge) {
+        zeroBadge = document.createElement('span');
+        zeroBadge.className = 'lt-cart-zero-badge';
+        zeroBadge.setAttribute('aria-hidden', 'true');
+        zeroBadge.textContent = '0';
+        cartLink.insertBefore(zeroBadge, cartIcon.nextSibling);
+      }
+
+      var nativeCount = cartLink.querySelector(':scope > i, .cart-count-badge');
+      var hasNativeCount = nativeCount && (nativeCount.textContent || '').trim() !== '';
+      zeroBadge.hidden = Boolean(hasNativeCount);
+
+      var priceEl = cartLink.querySelector('.cart-price');
+      if (priceEl) {
+        var priceText = (priceEl.textContent || '').trim();
+        if (/^pr[a\u00e1]zdn[y\u00fd]\s+ko[s\u0161][i\u00ed]k$/i.test(priceText)) {
+          priceEl.textContent = isCs ? '0\u00a0K\u010d' : '0,00\u00a0\u20ac';
+        }
+      }
+    } finally {
+      if (typeof MutationObserver === 'function') {
+        if (!cartObserver) {
+          cartObserver = new MutationObserver(function () {
+            syncHeaderCart();
+          });
+        }
+        observedCartLink = cartLink;
+        cartObserver.observe(cartLink, { childList: true, subtree: true, characterData: true });
+      }
+      cartSyncing = false;
+    }
+  }
+
+  function enhanceNavSale() {
+    var items = document.querySelectorAll('nav#navigation ul.menu-level-1 > li');
+    for (var i = 0; i < items.length; i++) {
+      var li = items[i];
+      var link = li.querySelector(':scope > a[href]');
+      if (!link) continue;
+      var href = link.getAttribute('href') || '';
+      if (/akci|akce|slevy|zlavy/i.test(href)) {
+        li.classList.add('lt-nav-sale');
+      }
+    }
+  }
+
+  function initHeaderParity() {
+    if (isCheckoutPage()) return;
+    enhanceTopbarInfo();
+    enhanceSearchBar();
+    syncHeaderCart();
+    enhanceNavSale();
+  }
+
+  /* 6. Re-run safe idempotent enhancers on initial load & Shoptet AJAX updates */
   function onShoptetUpdate() {
     syncCookieOffset();
     initMenuImages();
+    initHeaderParity();
   }
 
   function bindEvents() {
@@ -172,7 +360,9 @@
     /* Official Shoptet Classic AJAX DOM load events (skip filter/sort/pagination to avoid forced reflow) */
     var shoptetEvents = [
       'ShoptetDOMContentLoaded',
-      'ShoptetDOMPageContentLoaded'
+      'ShoptetDOMPageContentLoaded',
+      'ShoptetDOMCartContentLoaded',
+      'ShoptetDOMCartChanged'
     ];
 
     for (var i = 0; i < shoptetEvents.length; i++) {
