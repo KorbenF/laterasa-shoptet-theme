@@ -1811,9 +1811,20 @@ body .products.products-block .availability .availability-amount {
 }
 
 /* Bottom offer container: p-desc -> prices (auto-pushed) -> green CTA */
+body .products.products-block .product .p,
+body .products.products-block .product .p .p-in,
+body .products.products-block .product .p .p-in .p-bottom,
+body .products.products-block .p-bottom {
+  height: auto;
+  block-size: auto;
+  max-height: none;
+  max-block-size: none;
+}
+
 body .products.products-block .product .p .p-in .p-bottom,
 body .products.products-block .p-bottom {
   position: static;
+  inset: auto;
   float: none;
   display: flex;
   flex-direction: column;
@@ -1832,12 +1843,16 @@ body .products.products-block .product .p .p-in .p-bottom > div,
 body .products.products-block .product .p .p-in .p-bottom > div[data-micro="offer"],
 body .products.products-block .p-bottom > div {
   position: static;
+  inset: auto;
   float: none;
   display: flex;
   flex-direction: column;
   flex-wrap: nowrap;
   align-items: stretch;
   flex: 1 1 auto;
+  height: auto;
+  block-size: auto;
+  max-height: none;
   gap: 0.45rem;
   inline-size: 100%;
   max-inline-size: 100%;
@@ -4851,10 +4866,30 @@ body button.add-to-cart-button {
   }
 }
 
-/* Keep mobile cart icon vertically centered inside the 56px dark top bar */
+body .products.products-block .product .p .p-in .p-bottom .p-tools form.pr-action,
+body .products.products-block .p-bottom .p-tools form.pr-action {
+  position: static;
+  inset: auto;
+  display: block;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body .products.products-block .product .p .p-in .p-bottom .p-tools .add-to-cart-button,
+body .products.products-block .p-bottom .p-tools .add-to-cart-button {
+  position: static;
+  inset: auto;
+  margin: 0;
+}
+
+/* Keep mobile cart icon vertically centered inside the 56px dark top bar
+   (header#header sits at y=50px, so -44px aligns it to y=6..50px) */
 @media (max-width: 767px) {
   body header#header .navigation-buttons a.cart-count {
-    inset-block-start: 6px;
+    position: absolute;
+    inset-block-start: -44px;
+    top: -44px;
     margin-block: 0;
   }
 }
