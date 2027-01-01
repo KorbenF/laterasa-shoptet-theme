@@ -7128,3 +7128,66 @@ body .products.products-block .p-bottom .p-tools {
     box-sizing: border-box;
   }
 }
+/* ==========================================================================
+   LaTerasa — Patch v7: Mobile Scrolled Logo/Cart Z-Index & Clean Single Rule
+   1. Keep mobile header#header (1005) above .top-navigation-bar (995) even on
+      body.scrolled so inverted LaTerasa logo & cart icon stay crisp & visible
+   2. Keep mobile .lt-hp-head hairline continuous & clean (no double short rule
+      under "Celá ponuka ->" / "Porovnať modely ->")
+   3. Subtle background match on mobile hamburger button (transparent, flat 0px)
+   ========================================================================== */
+@media (max-width: 767px) {
+  html body .top-navigation-bar,
+  html body.scrolled .top-navigation-bar,
+  html body.ums_mobile_header_v1--on .top-navigation-bar {
+    z-index: 995 !important;
+    position: fixed !important;
+    top: 0 !important;
+    inset-block-start: 0 !important;
+  }
+
+  html body header#header,
+  html body.scrolled header#header,
+  html body.ums_mobile_header_v1--on header#header {
+    z-index: 1005 !important;
+    position: fixed !important;
+    top: 0 !important;
+    inset-block-start: 0 !important;
+    height: 0 !important;
+    overflow: visible !important;
+  }
+
+  html body header#header .site-name,
+  html body.scrolled header#header .site-name {
+    z-index: 1006 !important;
+    position: fixed !important;
+    top: 3px !important;
+    inset-block-start: 3px !important;
+    left: 10px !important;
+    inset-inline-start: 10px !important;
+  }
+
+  html body header#header .navigation-buttons a.cart-count,
+  html body header#header .navigation-buttons a.btn.btn-icon.toggle-window.cart-count,
+  html body.scrolled header#header .navigation-buttons a.cart-count {
+    z-index: 1006 !important;
+    position: fixed !important;
+    top: 6px !important;
+    inset-block-start: 6px !important;
+    right: 142px !important;
+    inset-inline-end: 142px !important;
+  }
+
+  /* Keep hamburger icon crisp & flat matching Search + Login (no gray square) */
+  html body .top-navigation-bar .responsive-tools [data-target="navigation"],
+  html body .top-navigation-bar .responsive-tools .hamburger {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+
+  /* Remove stray short second hairline under .lt-hp-head action links on mobile */
+  html body .lt-hp .lt-hp-head a {
+    border-block-end: 0;
+    padding-block: 4px;
+  }
+}
