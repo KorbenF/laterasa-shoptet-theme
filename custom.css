@@ -1691,6 +1691,13 @@ body .products.products-block .p > a.image img {
   max-inline-size: 100%;
   max-block-size: 100%;
   object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* Blend pure-white product photo padding seamlessly on PDP studio well */
+.p-main-image img,
+.p-image-wrapper .p-image img {
+  mix-blend-mode: multiply;
 }
 
 /* Order 1: span.p-code (direct child of .p in Shoptet Classic) cleanly above title */
@@ -1804,11 +1811,15 @@ body .products.products-block .availability .availability-amount {
 }
 
 /* Bottom offer container: p-desc -> prices (auto-pushed) -> green CTA */
+body .products.products-block .product .p .p-in .p-bottom,
 body .products.products-block .p-bottom {
   position: static;
+  float: none;
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
+  inline-size: 100%;
+  max-inline-size: 100%;
   padding: 0;
   margin: 0;
   border: 0;
@@ -1817,18 +1828,33 @@ body .products.products-block .p-bottom {
   visibility: visible;
 }
 
+body .products.products-block .product .p .p-in .p-bottom > div,
+body .products.products-block .product .p .p-in .p-bottom > div[data-micro="offer"],
 body .products.products-block .p-bottom > div {
+  position: static;
+  float: none;
   display: flex;
   flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
   flex: 1 1 auto;
   gap: 0.45rem;
   inline-size: 100%;
+  max-inline-size: 100%;
   min-inline-size: 0;
+  margin: 0;
+  padding: 0;
 }
 
+body .products.products-block .product .p .p-in .p-bottom .p-desc,
 body .products.products-block .p-bottom .p-desc {
   order: 1;
   position: static;
+  float: none;
+  inset: auto;
+  transform: none;
+  inline-size: 100%;
+  max-inline-size: 100%;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   line-clamp: 2;
@@ -1846,13 +1872,22 @@ body .products.products-block .p-bottom .p-desc {
   color: var(--lt-ink-muted, #52525b);
 }
 
+body .products.products-block .product .p .p-in .p-bottom .prices,
 body .products.products-block .p-bottom .prices {
   order: 2;
+  position: static;
+  float: none;
+  inset: auto;
+  transform: none;
+  inline-size: 100%;
+  max-inline-size: 100%;
   margin-block-start: auto;
+  margin-inline: 0;
   padding-block-start: 0.35rem;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
+  justify-content: flex-start;
   gap: 0.2rem 0.5rem;
   text-align: start;
 }
@@ -1882,13 +1917,18 @@ body .products.products-block .p-bottom .price-save {
   color: var(--lt-sale, #c81e1e);
 }
 
+body .products.products-block .product .p .p-in .p-bottom .p-tools,
 body .products.products-block .p-bottom .p-tools {
   order: 3;
   position: static;
+  float: none;
+  inset: auto;
+  transform: none;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
   inline-size: 100%;
+  max-inline-size: 100%;
   margin: 0;
   padding: 0;
   background: transparent;
@@ -2924,7 +2964,6 @@ body .siteCookies.siteCookies--dark button {
   min-block-size: 44px;
 }
 
-body .siteCookies.siteCookies--dark .js-cookiesConsentSubmit,
 body .siteCookies.siteCookies--dark .siteCookies__button--accept,
 body .siteCookies.siteCookies--dark button[value="all"],
 body .siteCookies.siteCookies--dark [data-testid="buttonCookiesAccept"] {
@@ -2936,7 +2975,6 @@ body .siteCookies.siteCookies--dark [data-testid="buttonCookiesAccept"] {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  body .siteCookies.siteCookies--dark .js-cookiesConsentSubmit:hover,
   body .siteCookies.siteCookies--dark .siteCookies__button--accept:hover,
   body .siteCookies.siteCookies--dark button[value="all"]:hover,
   body .siteCookies.siteCookies--dark [data-testid="buttonCookiesAccept"]:hover {
@@ -3202,6 +3240,7 @@ body .lt-hp .lt-hp-cat-thumb img {
   inline-size: 100%;
   block-size: 100%;
   object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
 /* Lifestyle / full-bleed photos inside category thumbs */
@@ -3213,6 +3252,7 @@ body .lt-hp .lt-hp-cat-thumb img {
 .lt-hp-cat-thumb.lt-hp-cover img,
 .lt-hp-cat-thumb img.lt-hp-cover {
   object-fit: cover;
+  mix-blend-mode: normal;
 }
 
 .lt-hp-cat-thumb svg {
@@ -3404,6 +3444,7 @@ body .lt-hp .lt-hp-card h3 a {
   inline-size: auto;
   block-size: auto;
   object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
 .lt-hp-sale-flag,
@@ -3916,6 +3957,8 @@ body .lt-hp .lt-hp-dark h3 {
 .lt-hp-marks {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  inline-size: 100%;
+  max-inline-size: 100%;
   border: 1px solid var(--lt-dark-border, rgb(255 255 255 / 0.2));
 }
 
@@ -3943,9 +3986,11 @@ body .lt-hp .lt-hp-dark h3 {
 }
 
 .lt-hp-facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
-  gap: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  inline-size: 100%;
+  max-inline-size: 100%;
   padding-block-start: 14px;
   border-block-start: 1px solid var(--lt-dark-border, rgb(255 255 255 / 0.2));
   font-size: 0.8125rem;
@@ -3953,6 +3998,7 @@ body .lt-hp .lt-hp-dark h3 {
 }
 
 .lt-hp-facts > div {
+  flex: 1 1 88px;
   min-inline-size: 0;
 }
 
@@ -4633,17 +4679,26 @@ body .siteCookies.siteCookies--bottom .siteCookies__buttonWrap button {
               transform var(--lt-dur-press) var(--lt-ease);
 }
 
-/* Primary accept CTA ("Súhlasím"): Conversion Green #15803D */
-body .siteCookies.siteCookies--dark .siteCookies__buttonWrap .js-cookiesConsentSubmit,
+/* Primary accept CTA ("Súhlasím") ONLY: Conversion Green #15803D
+   NOTE: Shoptet puts .js-cookiesConsentSubmit on BOTH Odmietnuť (value="reject")
+   and Súhlasím (value="all"), so match strictly by accept value/testid! */
 body .siteCookies.siteCookies--dark .siteCookies__buttonWrap .siteCookies__button--accept,
 body .siteCookies.siteCookies--dark .siteCookies__buttonWrap button[value="all"],
 body .siteCookies.siteCookies--dark .siteCookies__buttonWrap [data-testid="buttonCookiesAccept"],
-body .siteCookies.siteCookies--bottom .siteCookies__buttonWrap .js-cookiesConsentSubmit,
 body .siteCookies.siteCookies--bottom .siteCookies__buttonWrap .siteCookies__button--accept,
 body .siteCookies.siteCookies--bottom .siteCookies__buttonWrap button[value="all"],
 body .siteCookies.siteCookies--bottom .siteCookies__buttonWrap [data-testid="buttonCookiesAccept"] {
   background-color: var(--lt-buy, #15803d);
   border-color: var(--lt-buy, #15803d);
+  color: #ffffff;
+}
+
+body .siteCookies.siteCookies--dark .siteCookies__buttonWrap button[value="reject"],
+body .siteCookies.siteCookies--dark .siteCookies__buttonWrap [data-testid="buttonCookiesReject"],
+body .siteCookies.siteCookies--bottom .siteCookies__buttonWrap button[value="reject"],
+body .siteCookies.siteCookies--bottom .siteCookies__buttonWrap [data-testid="buttonCookiesReject"] {
+  background-color: transparent;
+  border: 1px solid rgb(255 255 255 / 0.48);
   color: #ffffff;
 }
 
@@ -4669,11 +4724,9 @@ body .siteCookies.siteCookies--bottom .siteCookies__buttonWrap button:active {
     color: #ffffff;
   }
 
-  body .siteCookies.siteCookies--dark .siteCookies__buttonWrap .js-cookiesConsentSubmit:hover,
   body .siteCookies.siteCookies--dark .siteCookies__buttonWrap .siteCookies__button--accept:hover,
   body .siteCookies.siteCookies--dark .siteCookies__buttonWrap button[value="all"]:hover,
   body .siteCookies.siteCookies--dark .siteCookies__buttonWrap [data-testid="buttonCookiesAccept"]:hover,
-  body .siteCookies.siteCookies--bottom .siteCookies__buttonWrap .js-cookiesConsentSubmit:hover,
   body .siteCookies.siteCookies--bottom .siteCookies__buttonWrap .siteCookies__button--accept:hover,
   body .siteCookies.siteCookies--bottom .siteCookies__buttonWrap button[value="all"]:hover,
   body .siteCookies.siteCookies--bottom .siteCookies__buttonWrap [data-testid="buttonCookiesAccept"]:hover {
@@ -4707,7 +4760,9 @@ body .siteCookies.siteCookies--bottom .siteCookies__buttonWrap button:active {
     align-items: center;
     justify-content: space-between;
     gap: var(--lt-space-4, 1rem);
-    flex: 1 1 auto;
+    flex: 1 1 0;
+    inline-size: auto;
+    max-inline-size: none;
     min-inline-size: 0;
   }
 
@@ -4715,10 +4770,23 @@ body .siteCookies.siteCookies--bottom .siteCookies__buttonWrap button:active {
   body .siteCookies.siteCookies--bottom .siteCookies__text,
   body .siteCookies.siteCookies--dark .siteCookies__text p,
   body .siteCookies.siteCookies--bottom .siteCookies__text p {
-    flex: 1 1 auto;
+    flex: 1 1 0;
+    inline-size: auto;
+    width: auto;
+    max-inline-size: none;
     min-inline-size: 0;
+    white-space: normal;
     font-size: 0.8125rem;
     line-height: 1.4;
+  }
+
+  body .siteCookies.siteCookies--dark .siteCookies__links,
+  body .siteCookies.siteCookies--bottom .siteCookies__links {
+    flex: 0 0 auto;
+    inline-size: auto;
+    width: auto;
+    max-inline-size: none;
+    margin: 0;
   }
 
   body .siteCookies.siteCookies--dark .siteCookies__links .siteCookies__link,
@@ -4755,5 +4823,38 @@ body .siteCookies.siteCookies--bottom .siteCookies__buttonWrap button:active {
 @media (min-width: 768px) {
   html {
     scroll-padding-top: 140px;
+  }
+}
+
+/* Restore Conversion Green (#15803D) strictly on all primary Buy / Add-to-cart CTAs (PDP, listings, modals) */
+body .btn.btn-cart,
+body button.btn-cart,
+body a.btn-cart,
+body .btn.btn-conversion,
+body .add-to-cart .add-to-cart-button,
+body button.add-to-cart-button {
+  background-color: var(--lt-buy, #15803d);
+  border-color: var(--lt-buy, #15803d);
+  color: #ffffff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body .btn.btn-cart:hover,
+  body button.btn-cart:hover,
+  body a.btn-cart:hover,
+  body .btn.btn-conversion:hover,
+  body .add-to-cart .add-to-cart-button:hover,
+  body button.add-to-cart-button:hover {
+    background-color: var(--lt-buy-hover, #146c34);
+    border-color: var(--lt-buy-hover, #146c34);
+    color: #ffffff;
+  }
+}
+
+/* Keep mobile cart icon vertically centered inside the 56px dark top bar */
+@media (max-width: 767px) {
+  body header#header .navigation-buttons a.cart-count {
+    inset-block-start: 6px;
+    margin-block: 0;
   }
 }
