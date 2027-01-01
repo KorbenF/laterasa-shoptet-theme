@@ -8769,7 +8769,8 @@ html body #cart-widget.popup-widget.cart-widget {
 }
 
 html body.cart-window-visible #cart-widget.popup-widget.cart-widget {
-  display: block !important;
+  display: flex !important;
+  flex-direction: column !important;
   transform: translateX(0) !important;
   opacity: 1 !important;
   visibility: visible !important;
@@ -8782,17 +8783,28 @@ html body.cart-window-visible #cart-widget.popup-widget.cart-widget {
 html body #cart-widget .popup-widget-inner {
   display: flex !important;
   flex-direction: column !important;
-  height: 100% !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
   padding: 0 !important;
   background-color: #ffffff !important;
 }
 
 html body #cart-widget .cart-widget-products {
   flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
   max-block-size: none !important;
   overflow-y: auto !important;
   padding: 12px 16px !important;
   gap: 12px !important;
+}
+
+/* Hide Shoptet's duplicate bottom shipping banner inside #cart-widget (prototype meter sits at top) */
+html body #cart-widget .cart-free-shipping {
+  display: none !important;
 }
 
 html body #cart-widget .cart-widget-product {
@@ -8802,6 +8814,9 @@ html body #cart-widget .cart-widget-product {
   padding: 0 0 12px !important;
   border-bottom: 1px solid #e4e4e7 !important;
   color: #111111 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
 }
 
 html body #cart-widget .cart-widget-product-name,
@@ -8830,13 +8845,57 @@ html body #cart-widget .cart-widget-product img {
   padding: 4px !important;
 }
 
+html body #cart-widget .cart-widget-product-delete {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  margin-inline-start: auto !important;
+}
+
+html body #cart-widget .cart-widget-product-delete button,
+html body #cart-widget .cart-widget-product-delete a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-inline-size: 28px !important;
+  min-block-size: 28px !important;
+  padding: 0 !important;
+  color: #52525b !important;
+  background: transparent !important;
+  border: 0 !important;
+  font-size: 15px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  cursor: pointer !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html body #cart-widget .cart-widget-product-delete button:hover,
+  html body #cart-widget .cart-widget-product-delete a:hover {
+    color: #c81e1e !important;
+    background-color: #fef2f2 !important;
+  }
+}
+
 html body #cart-widget .cart-widget-bottom {
-  flex-shrink: 0 !important;
+  flex: 0 0 auto !important;
+  position: static !important;
   margin: 0 !important;
   padding: 14px 16px !important;
   border-top: 1px solid #111111 !important;
   background-color: #ffffff !important;
   font-size: 14px !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+html body #cart-widget .cart-widget-button {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  inline-size: 100% !important;
 }
 
 html body #cart-widget .cart-widget-button .btn {
@@ -8853,6 +8912,8 @@ html body #cart-widget .cart-widget-button .btn {
   font-family: var(--lt-font-display) !important;
   font-size: 14px !important;
   font-weight: 700 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 
 /* --------------------------------------------------------------------------
