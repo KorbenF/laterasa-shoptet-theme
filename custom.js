@@ -686,112 +686,103 @@
     }
   }
 
-  function openEmptyCartDrawer() {
-    var dialog = ensureDrawerDialog();
-    var titleText = (isCs ? 'Ko\u0161\u00edk' : 'Ko\u0161\u00edk') + ' (0)';
-    dialog.setAttribute('data-lt-drawer-mode', 'empty-cart');
-    dialog.setAttribute('aria-label', titleText);
-    dialog.innerHTML = '';
-    dialog.appendChild(renderDrawerHead(titleText));
-    dialog.appendChild(buildShippingMeter(0));
+  var cartHoverTimer = null;
+  var toastObserver = null;
+  var toastBound = false;
 
-    var body = document.createElement('div');
-    body.className = 'lt-drawer-body';
-    var empty = document.createElement('div');
-    empty.className = 'lt-drawer-empty';
-    var title = document.createElement('strong');
-    title.className = 'lt-drawer-empty-title';
-    title.textContent = isCs ? 'V\u00e1\u0161 ko\u0161\u00edk je pr\u00e1zdn\u00fd' : 'V\u00e1\u0161 ko\u0161\u00edk je pr\u00e1zdny';
-    empty.appendChild(title);
-    var p = document.createElement('p');
-    p.textContent = isCs
-      ? 'Vyberte si gril, oh\u0159\u00edva\u010d nebo p\u0159\u00edslu\u0161enstv\u00ed Enders. Dopravu nad 2\u00a0500\u00a0K\u010d m\u00e1te zdarma.'
-      : 'Vyberte si gril, ohrieva\u010d alebo pr\u00edslu\u0161enstvo Enders. Dopravu nad 99\u00a0\u20ac m\u00e1te zadarmo.';
-    empty.appendChild(p);
-    body.appendChild(empty);
-    dialog.appendChild(body);
-
-    var foot = document.createElement('div');
-    foot.className = 'lt-drawer-foot';
-    var cta = document.createElement('a');
-    cta.href = '/elektricke-grily/';
-    cta.className = 'lt-drawer-btn lt-drawer-btn--primary';
-    cta.textContent = isCs ? 'Zobrazit elektrick\u00e9 grily' : 'Zobrazi\u0165 elektrick\u00e9 grily';
-    foot.appendChild(cta);
-
-    var pageLink = document.createElement('a');
-    pageLink.href = '/kosik/';
-    pageLink.className = 'lt-drawer-btn lt-drawer-btn--secondary';
-    pageLink.textContent = isCs ? 'Otev\u0159\u00edt str\u00e1nku ko\u0161\u00edku' : 'Otvori\u0165 str\u00e1nku ko\u0161\u00edka';
-    foot.appendChild(pageLink);
-    dialog.appendChild(foot);
-
-    if (!dialog.open && typeof dialog.showModal === 'function') {
-      dialog.showModal();
-    }
-  }
-
-  function ensureCartBackdrop() {
-    var backdrop = document.querySelector('.lt-cart-backdrop');
-    if (!backdrop) {
-      backdrop = document.createElement('div');
-      backdrop.className = 'lt-cart-backdrop';
-      backdrop.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(backdrop);
-    }
-    return backdrop;
+  function positionCartPopover() {
+    var cartLink = document.querySelector('header#header .navigation-buttons a.cart-count');
+    if (!cartLink || window.innerWidth < 768) return;
+    var rect = cartLink.getBoundingClientRect();
+    var topPx = Math.max(8, Math.round(rect.bottom + 6));
+    var rightPx = Math.max(12, Math.round(window.innerWidth - rect.right));
+    root.style.setProperty('--lt-cart-pop-top', topPx + 'px');
+    root.style.setProperty('--lt-cart-pop-right', rightPx + 'px');
   }
 
   function closeCartWidget() {
-    document.body.classList.remove('cart-window-visible');
+    if (cartHoverTimer) {
+      window.clearTimeout(cartHoverTimer);
+      cartHoverTimer = null;
+    }
+    document.body.classList.remove('cart-window-visible', 'user-action-visible');
     var cartLink = document.querySelector('header#header .navigation-buttons a.cart-count');
     if (cartLink) cartLink.setAttribute('aria-expanded', 'false');
   }
 
   function syncCartWidgetUI() {
     if (isCheckoutPage()) return;
-    ensureCartBackdrop();
+    var oldBackdrop = document.querySelector('.lt-cart-backdrop');
+    if (oldBackdrop && oldBackdrop.parentNode) oldBackdrop.parentNode.removeChild(oldBackdrop);
+
+    positionCartPopover();
+
     var widget = document.getElementById('cart-widget');
     if (!widget) return;
     var inner = widget.querySelector('.popup-widget-inner');
     if (!inner) return;
 
-    if (!inner.querySelector('.lt-cw-head')) {
-      var head = document.createElement('div');
-      head.className = 'lt-cw-head lt-drawer-head';
-      var title = document.createElement('h2');
-      title.className = 'lt-drawer-title';
-      title.textContent = isCs ? 'Ko\u0161\u00edk' : 'Ko\u0161\u00edk';
-      head.appendChild(title);
-
-      var closeBtn = document.createElement('button');
-      closeBtn.type = 'button';
-      closeBtn.className = 'lt-icon-close';
-      closeBtn.setAttribute('data-lt-cart-close', '');
-      closeBtn.setAttribute('aria-label', isCs ? 'Zav\u0159\u00edt ko\u0161\u00edk' : 'Zavrie\u0165 ko\u0161\u00edk');
-      closeBtn.appendChild(createCloseIcon(18));
-      head.appendChild(closeBtn);
-      inner.insertBefore(head, inner.firstChild);
-    }
+    var oldHead = inner.querySelector('.lt-cw-head');
+    if (oldHead && oldHead.parentNode) oldHead.parentNode.removeChild(oldHead);
 
     var total = getLiveCartTotal();
-    var countEl = document.querySelector('header#header .navigation-buttons a.cart-count > i');
-    var countNum = countEl ? parseInt((countEl.textContent || '').trim(), 10) : 0;
-    var titleEl = inner.querySelector('.lt-cw-head .lt-drawer-title');
-    if (titleEl) {
-      titleEl.textContent = !isNaN(countNum) && countNum > 0
-        ? 'Ko\u0161\u00edk (' + countNum + ')'
-        : 'Ko\u0161\u00edk';
-    }
-
     var oldMeter = inner.querySelector('.lt-cw-shipping');
     var newMeter = buildShippingMeter(total);
     newMeter.classList.add('lt-cw-shipping');
     if (oldMeter) {
       inner.replaceChild(newMeter, oldMeter);
     } else {
-      var headNode = inner.querySelector('.lt-cw-head');
-      inner.insertBefore(newMeter, headNode ? headNode.nextSibling : inner.firstChild);
+      inner.insertBefore(newMeter, inner.firstChild);
+    }
+  }
+
+  function enhanceToastMessages() {
+    var msgs = document.querySelectorAll('.messages .msg');
+    for (var i = 0; i < msgs.length; i++) {
+      var msg = msgs[i];
+      if (msg.querySelector('.lt-toast-close')) continue;
+      var closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'lt-toast-close';
+      closeBtn.setAttribute('data-lt-toast-close', '');
+      closeBtn.setAttribute('aria-label', isCs ? 'Zav\u0159\u00edt' : 'Zavrie\u0165');
+      closeBtn.appendChild(createCloseIcon(16));
+      msg.appendChild(closeBtn);
+    }
+  }
+
+  function bindToastInteractions() {
+    if (toastBound) return;
+    toastBound = true;
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest && e.target.closest('[data-lt-toast-close]');
+      if (!btn) return;
+      var msg = btn.closest('.msg');
+      if (msg && msg.parentNode) msg.parentNode.removeChild(msg);
+    });
+
+    if (typeof MutationObserver === 'function' && !toastObserver && document.body) {
+      toastObserver = new MutationObserver(function (mutations) {
+        var needsCheck = false;
+        for (var i = 0; i < mutations.length; i++) {
+          var added = mutations[i].addedNodes;
+          for (var j = 0; j < added.length; j++) {
+            var node = added[j];
+            if (node.nodeType !== 1) continue;
+            if (
+              (node.matches && node.matches('.messages, .msg')) ||
+              (node.querySelector && node.querySelector('.msg'))
+            ) {
+              needsCheck = true;
+              break;
+            }
+          }
+          if (needsCheck) break;
+        }
+        if (needsCheck) enhanceToastMessages();
+      });
+      toastObserver.observe(document.body, { childList: true, subtree: true });
     }
   }
 
@@ -884,23 +875,58 @@
     if (drawerBound) return;
     drawerBound = true;
 
-    /* Capture click on empty desktop cart so it opens slide-over drawer instead of jumping to /kosik/ */
+    /* Direct navigation to /kosik/ on desktop left-click (hover shows compact popover) */
     document.addEventListener('click', function (e) {
       var target = e.target;
       if (!target || !target.closest) return;
 
       var cartLink = target.closest('header#header .navigation-buttons a.cart-count');
-      if (cartLink && window.innerWidth >= 768) {
-        if (isCartEmpty()) {
-          e.preventDefault();
-          e.stopPropagation();
-          openEmptyCartDrawer();
-        } else {
-          window.setTimeout(syncCartWidgetUI, 60);
-          window.setTimeout(syncCartWidgetUI, 240);
-        }
+      if (cartLink && window.innerWidth >= 768 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeCartWidget();
+        window.location.href = cartLink.getAttribute('href') || '/kosik/';
       }
     }, true);
+
+    /* Position compact cart popover on hover-in, auto-close cleanly on hover-out */
+    document.addEventListener('pointerover', function (e) {
+      var target = e.target;
+      if (!target || !target.closest || window.innerWidth < 768) return;
+      if (target.closest('header#header .navigation-buttons a.cart-count, #cart-widget')) {
+        if (cartHoverTimer) {
+          window.clearTimeout(cartHoverTimer);
+          cartHoverTimer = null;
+        }
+        positionCartPopover();
+      }
+    });
+
+    document.addEventListener('pointerout', function (e) {
+      var target = e.target;
+      if (!target || !target.closest || window.innerWidth < 768) return;
+      if (!target.closest('header#header .navigation-buttons a.cart-count, #cart-widget')) return;
+      var related = e.relatedTarget;
+      if (related && related.closest && related.closest('header#header .navigation-buttons a.cart-count, #cart-widget')) {
+        return;
+      }
+      if (cartHoverTimer) window.clearTimeout(cartHoverTimer);
+      cartHoverTimer = window.setTimeout(function () {
+        closeCartWidget();
+      }, 180);
+    });
+
+    window.addEventListener('scroll', function () {
+      if (document.body.classList.contains('cart-window-visible')) {
+        positionCartPopover();
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', function () {
+      if (document.body.classList.contains('cart-window-visible')) {
+        positionCartPopover();
+      }
+    }, { passive: true });
 
     document.addEventListener('click', function (e) {
       var target = e.target;
@@ -920,9 +946,18 @@
         return;
       }
 
-      if (target.closest('[data-lt-cart-close]') || target.closest('.lt-cart-backdrop')) {
+      if (target.closest('[data-lt-cart-close]')) {
         closeCartWidget();
         return;
+      }
+
+      /* Clicking anywhere outside the cart button & popover dismisses popover immediately */
+      if (
+        document.body.classList.contains('cart-window-visible') &&
+        !target.closest('#cart-widget') &&
+        !target.closest('header#header .navigation-buttons a.cart-count')
+      ) {
+        closeCartWidget();
       }
 
       var rmBtn = target.closest('[data-lt-remove-id]');
@@ -1005,6 +1040,8 @@
     syncCookieOffset();
     initMenuImages();
     initHeaderParity();
+    enhanceToastMessages();
+    bindToastInteractions();
   }
 
   function bindEvents() {

@@ -8988,3 +8988,278 @@ html body .lt-hp-guide-media img {
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   LaTerasa — Patch v11: Compact Hover Cart Popover + Dark Floating Bottom Toast
+   1. Hovering a.cart-count opens a compact floating popover directly under the
+      cart button (no full-screen drawer, no dark backdrop trap). Clicking goes
+      directly to /kosik/.
+   2. Shoptet .messages / .msg render as a sleek dark floating bottom toast
+      (no full-width green top banner pushing the page down).
+   ========================================================================== */
+
+/* 1. Compact floating hover cart popover (desktop >= 768px) */
+html body .lt-cart-backdrop {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+@media (min-width: 768px) {
+  html body #cart-widget.popup-widget.cart-widget {
+    position: fixed !important;
+    top: var(--lt-cart-pop-top, 118px) !important;
+    right: var(--lt-cart-pop-right, 75px) !important;
+    bottom: auto !important;
+    left: auto !important;
+    inset: var(--lt-cart-pop-top, 118px) var(--lt-cart-pop-right, 75px) auto auto !important;
+    width: min(380px, calc(100vw - 24px)) !important;
+    inline-size: min(380px, calc(100vw - 24px)) !important;
+    max-width: min(380px, calc(100vw - 24px)) !important;
+    max-inline-size: min(380px, calc(100vw - 24px)) !important;
+    height: auto !important;
+    block-size: auto !important;
+    max-height: min(460px, calc(100dvh - 130px)) !important;
+    max-block-size: min(460px, calc(100dvh - 130px)) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid #111111 !important;
+    border-radius: 0 !important;
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    box-shadow: 0 16px 40px rgba(10, 10, 10, 0.18) !important;
+    z-index: 1050 !important;
+    overflow: hidden !important;
+    transform: translateY(-6px) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: opacity 140ms cubic-bezier(0.23, 1, 0.32, 1),
+                transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+                visibility 0ms linear 140ms !important;
+  }
+
+  html body.cart-window-visible #cart-widget.popup-widget.cart-widget {
+    display: flex !important;
+    flex-direction: column !important;
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1),
+                transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+                visibility 0ms linear 0ms !important;
+  }
+
+  html body #cart-widget .lt-cw-head {
+    display: none !important;
+  }
+
+  html body #cart-widget .popup-widget-inner {
+    flex: 0 1 auto !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  html body #cart-widget .lt-cw-shipping {
+    padding: 9px 14px !important;
+    font-size: 12.5px !important;
+  }
+
+  html body #cart-widget .lt-cw-shipping .lt-shipping-progress-text {
+    margin-bottom: 5px !important;
+  }
+
+  html body #cart-widget .cart-widget-products {
+    flex: 0 1 auto !important;
+    max-height: 260px !important;
+    max-block-size: 260px !important;
+    overflow-y: auto !important;
+    padding: 10px 14px !important;
+    gap: 10px !important;
+  }
+
+  html body #cart-widget .cart-widget-product {
+    padding: 0 0 10px !important;
+    gap: 10px !important;
+  }
+
+  html body #cart-widget .cart-widget-product:last-child {
+    padding-bottom: 0 !important;
+    border-bottom: 0 !important;
+  }
+
+  html body #cart-widget .cart-widget-product img {
+    inline-size: 48px !important;
+    block-size: 48px !important;
+    flex: 0 0 48px !important;
+    padding: 2px !important;
+  }
+
+  html body #cart-widget .cart-widget-product-name,
+  html body #cart-widget .cart-widget-product-name a {
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+  }
+
+  html body #cart-widget .cart-widget-product-amount,
+  html body #cart-widget .cart-widget-product-price {
+    font-size: 13px !important;
+  }
+
+  html body #cart-widget .cart-widget-bottom {
+    padding: 10px 14px !important;
+  }
+
+  html body #cart-widget .cart-widget-button {
+    padding: 10px 14px !important;
+    border-top: 1px solid #e4e4e7 !important;
+    background-color: #ffffff !important;
+    flex: 0 0 auto !important;
+  }
+
+  html body #cart-widget .cart-widget-button .btn {
+    min-block-size: 40px !important;
+    padding: 8px 14px !important;
+    font-size: 13.5px !important;
+  }
+}
+
+/* 2. Dark Floating Bottom Toast Notifications (.messages / .msg) */
+html body .messages {
+  position: fixed !important;
+  top: auto !important;
+  bottom: max(20px, env(safe-area-inset-bottom, 0px)) !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: auto !important;
+  max-width: min(540px, calc(100vw - 24px)) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  z-index: 1080 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 8px !important;
+  pointer-events: none !important;
+}
+
+html body .messages:empty {
+  display: none !important;
+}
+
+html body .messages .msg {
+  position: relative !important;
+  pointer-events: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  min-width: min(320px, calc(100vw - 24px)) !important;
+  max-width: min(540px, calc(100vw - 24px)) !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 12px 14px 12px 16px !important;
+  background-color: #111111 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 16px 40px rgba(10, 10, 10, 0.34) !important;
+  font-family: var(--lt-font-body) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  text-align: left !important;
+  transform: translateY(0);
+  opacity: 1;
+  transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1),
+              transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@starting-style {
+  html body .messages .msg {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Status SVG mask icon inside dark toast */
+html body .messages .msg::before {
+  content: '' !important;
+  display: inline-block !important;
+  flex: 0 0 20px !important;
+  inline-size: 20px !important;
+  block-size: 20px !important;
+  background-color: #d4d4d8 !important;
+  -webkit-mask: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210%22/%3E%3Cline x1=%2212%22 y1=%2216%22 x2=%2212%22 y2=%2212%22/%3E%3Cline x1=%2212%22 y1=%228%22 x2=%2212.01%22 y2=%228%22/%3E%3C/svg%3E') center / contain no-repeat !important;
+  mask: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210%22/%3E%3Cline x1=%2212%22 y1=%2216%22 x2=%2212%22 y2=%2212%22/%3E%3Cline x1=%2212%22 y1=%228%22 x2=%2212.01%22 y2=%228%22/%3E%3C/svg%3E') center / contain no-repeat !important;
+}
+
+html body .messages .msg.msg-success::before {
+  background-color: #4ade80 !important;
+  -webkit-mask-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210%22/%3E%3Cpath d=%22m9 12 2 2 4-4%22/%3E%3C/svg%3E') !important;
+  mask-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210%22/%3E%3Cpath d=%22m9 12 2 2 4-4%22/%3E%3C/svg%3E') !important;
+}
+
+html body .messages .msg.msg-error::before {
+  background-color: #f87171 !important;
+  -webkit-mask-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210%22/%3E%3Cline x1=%2215%22 y1=%229%22 x2=%229%22 y2=%2215%22/%3E%3Cline x1=%229%22 y1=%229%22 x2=%2215%22 y2=%2215%22/%3E%3C/svg%3E') !important;
+  mask-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210%22/%3E%3Cline x1=%2215%22 y1=%229%22 x2=%229%22 y2=%2215%22/%3E%3Cline x1=%229%22 y1=%229%22 x2=%2215%22 y2=%2215%22/%3E%3C/svg%3E') !important;
+}
+
+html body .messages .msg .container {
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex: 1 1 auto !important;
+  color: #ffffff !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+html body .messages .msg a {
+  color: #ffffff !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px !important;
+}
+
+html body .messages .msg .lt-toast-close {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 28px !important;
+  inline-size: 28px !important;
+  block-size: 28px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: #a1a1aa !important;
+  cursor: pointer !important;
+  transition: color 120ms ease, background-color 120ms ease !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html body .messages .msg .lt-toast-close:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.12) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body #cart-widget.popup-widget.cart-widget,
+  html body.cart-window-visible #cart-widget.popup-widget.cart-widget,
+  html body .messages .msg {
+    transform: none !important;
+    transition-property: opacity, visibility !important;
+    transition-duration: 120ms !important;
+  }
+}
