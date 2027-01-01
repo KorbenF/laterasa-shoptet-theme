@@ -1814,11 +1814,14 @@ body .products.products-block .availability .availability-amount {
 body .products.products-block .product .p,
 body .products.products-block .product .p .p-in,
 body .products.products-block .product .p .p-in .p-bottom,
-body .products.products-block .p-bottom {
-  height: auto;
-  block-size: auto;
-  max-height: none;
-  max-block-size: none;
+body .products.products-block .p-bottom,
+body .products.products-block .p-bottom > div,
+body .products.products-block .p-bottom .p-desc {
+  height: auto !important;
+  block-size: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  max-block-size: none !important;
 }
 
 body .products.products-block .product .p .p-in .p-bottom,
@@ -1828,7 +1831,7 @@ body .products.products-block .p-bottom {
   float: none;
   display: flex;
   flex-direction: column;
-  flex: 1 1 auto;
+  flex: 1 0 auto;
   inline-size: 100%;
   max-inline-size: 100%;
   padding: 0;
@@ -1849,10 +1852,7 @@ body .products.products-block .p-bottom > div {
   flex-direction: column;
   flex-wrap: nowrap;
   align-items: stretch;
-  flex: 1 1 auto;
-  height: auto;
-  block-size: auto;
-  max-height: none;
+  flex: 1 0 auto;
   gap: 0.45rem;
   inline-size: 100%;
   max-inline-size: 100%;
@@ -1864,6 +1864,7 @@ body .products.products-block .p-bottom > div {
 body .products.products-block .product .p .p-in .p-bottom .p-desc,
 body .products.products-block .p-bottom .p-desc {
   order: 1;
+  flex: 0 0 auto;
   position: static;
   float: none;
   inset: auto;
