@@ -292,44 +292,7 @@ header#header.is-stuck > nav#navigation {
   border-block-end: 1px solid var(--lt-ink, #111111);
 }
 
-@media (max-width: 767px) {
-  /* Keep Shoptet Classic ums_mobile_header_v1--on cleanly white so dark logo & icons
-     stay crisp and never overlap or expand into a tall void. */
-  header#header,
-  header#header .navigation-wrapper,
-  header#header .header-top {
-    background-color: var(--lt-surface, #ffffff);
-    color: var(--lt-ink, #111111);
-    min-block-size: 0;
-    height: auto;
-  }
-
-  header#header {
-    border-block-end: 1px solid var(--lt-border, #e4e4e7);
-  }
-
-  header#header .header-top {
-    border-block-end: 1px solid transparent;
-    transition: border-color var(--lt-dur-fast) var(--lt-ease);
-  }
-
-  header#header .site-name img {
-    max-block-size: 36px;
-    inline-size: auto;
-  }
-
-  @container lt-header scroll-state(stuck: top) {
-    .header-top {
-      box-shadow: var(--lt-shadow-stuck);
-      border-block-end-color: var(--lt-ink, #111111);
-    }
-  }
-
-  header#header.is-stuck .header-top {
-    box-shadow: var(--lt-shadow-stuck);
-    border-block-end-color: var(--lt-ink, #111111);
-  }
-}
+/* [Removed superseded white mobile header block — handled by Patch v4] */
 
 /* Desktop header top row */
 @media (min-width: 768px) {
@@ -536,34 +499,7 @@ header#header #formSearchForm .btn {
   }
 }
 
-/* Mobile header compatibility (ums_mobile_header_v1--on) */
-@media (max-width: 767px) {
-  header#header .navigation-buttons a,
-  header#header .navigation-buttons button {
-    min-inline-size: 44px;
-    min-block-size: 44px;
-    color: var(--lt-ink, #111111);
-  }
-
-  header#header .search {
-    max-inline-size: none;
-    inline-size: 100%;
-  }
-
-  header#header #formSearchForm input[type="search"],
-  header#header #formSearchForm input[type="text"],
-  header#header #formSearchForm .form-control,
-  header#header #formSearchForm button[type="submit"],
-  header#header #formSearchForm .btn {
-    min-block-size: 44px;
-  }
-
-  .responsive-nav,
-  body.navigation-window-visible .navigation-in {
-    z-index: 1010;
-    overscroll-behavior: contain;
-  }
-}
+/* [Removed superseded mobile header compat block — handled by Patch v4] */
 
 /* Primary navigation bar (desktop 44px matte black #111111, NO flex-wrap so .menu-helper works!) */
 body nav#navigation,
@@ -625,7 +561,6 @@ nav#navigation {
 
   nav#navigation .navigation-in.menu ul.menu-level-1 > li > a:focus-visible,
   nav#navigation .navigation-in.menu ul.menu-level-1 > li.active > a,
-  nav#navigation .navigation-in.menu ul.menu-level-1 > li.exp:hover > a,
   nav#navigation .navigation-in.menu ul.menu-level-1 > li.exp:focus-within > a {
     background-color: rgb(255 255 255 / 0.1);
     border-block-end-color: #ffffff;
@@ -633,7 +568,8 @@ nav#navigation {
   }
 
   @media (hover: hover) and (pointer: fine) {
-    nav#navigation .navigation-in.menu ul.menu-level-1 > li > a:hover {
+    nav#navigation .navigation-in.menu ul.menu-level-1 > li > a:hover,
+    nav#navigation .navigation-in.menu ul.menu-level-1 > li.exp:hover > a {
       background-color: rgb(255 255 255 / 0.1);
       border-block-end-color: #ffffff;
       color: #ffffff;
@@ -735,7 +671,6 @@ nav#navigation {
     margin: 0;
   }
 
-  nav#navigation .navigation-in.menu ul.menu-level-1 > li.exp:hover > .menu-level-2,
   nav#navigation .navigation-in.menu ul.menu-level-1 > li.exp:focus-within > .menu-level-2,
   nav#navigation .navigation-in.menu ul.menu-level-1 > li > .menu-level-2.hover,
   nav#navigation .navigation-in.menu ul.menu-level-1 > li > .menu-level-2.visible {
@@ -749,8 +684,20 @@ nav#navigation {
                 transform 150ms var(--lt-ease);
   }
 
+  @media (hover: hover) and (pointer: fine) {
+    nav#navigation .navigation-in.menu ul.menu-level-1 > li.exp:hover > .menu-level-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: var(--lt-space-3) var(--lt-space-5);
+      transform-origin: top center;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 150ms var(--lt-ease),
+                  transform 150ms var(--lt-ease);
+    }
+  }
+
   @starting-style {
-    nav#navigation .navigation-in.menu ul.menu-level-1 > li.exp:hover > .menu-level-2,
     nav#navigation .navigation-in.menu ul.menu-level-1 > li.exp:focus-within > .menu-level-2,
     nav#navigation .navigation-in.menu ul.menu-level-1 > li > .menu-level-2.hover,
     nav#navigation .navigation-in.menu ul.menu-level-1 > li > .menu-level-2.visible {
@@ -4884,13 +4831,1881 @@ body .products.products-block .p-bottom .p-tools .add-to-cart-button {
   margin: 0;
 }
 
-/* Keep mobile cart icon vertically centered inside the 56px dark top bar
-   (header#header sits at y=50px, so -44px aligns it to y=6..50px) */
+/* [Mobile cart positioning consolidated into Patch v4 below] */
+
+/* ==========================================================================
+   LaTerasa — Patch v4: Header, Cart Button, Primary Nav & Mobile Fixed Header
+   Target: Shoptet Classic (template-11) — 834866.myshoptet.com
+   Matches: prototype/shared.css v3 (sharp 0px geometry, #111111/#0A0A0A chrome)
+   Scope:
+     1. Desktop (>= 768px) .top-navigation-bar stays non-fixed flow bar
+     2. Desktop (>= 768px) header#header / .header-top proportions (68px row)
+     3. Desktop (>= 768px) solid #111111 cart button (compact icon-only 768–1199px)
+     4. Desktop (>= 768px) full-width #111111 nav#navigation band (no dividers)
+     5. Mobile (<= 767px) single fixed 56px #0A0A0A header bar (logo + cart +
+        search + sharp flat hamburger locked together on scroll & at top)
+   Safety: Zero !important; all :hover gated behind (hover: hover) and (pointer: fine).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Desktop (>= 768px): Non-fixed Top Bar, Header Row, Cart & Full-Width Nav
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  /* Ensure .top-navigation-bar scrolls naturally on desktop (never fixed),
+     while keeping its dropdown menu stacked cleanly above header#header (990). */
+  body .top-navigation-bar {
+    position: relative;
+    inset: auto;
+    height: auto;
+    block-size: auto;
+    min-block-size: var(--lt-topbar-height, 32px);
+    z-index: 995;
+  }
+
+  /* Header shell: remove double seam border beneath dark nav#navigation */
+  body header#header {
+    border-block-end: 0;
+  }
+
+  /* Uncap Shoptet's .container.navigation-wrapper so nav#navigation spans 100%
+     of the viewport width instead of protruding 20px past .header-top. */
+  body header#header .container.navigation-wrapper,
+  body header#header .navigation-wrapper {
+    inline-size: 100%;
+    width: 100%;
+    max-inline-size: none;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+    box-shadow: none;
+  }
+
+  /* Align stuck shadow/border strictly to the full-width nav#navigation */
+  @container lt-header scroll-state(stuck: top) {
+    .navigation-wrapper {
+      box-shadow: none;
+      border-block-end: 0;
+    }
+
+    nav#navigation {
+      box-shadow: var(--lt-shadow-stuck);
+      border-block-end: 1px solid var(--lt-ink, #111111);
+    }
+  }
+
+  body header#header.is-stuck .navigation-wrapper {
+    box-shadow: none;
+    border-block-end: 0;
+  }
+
+  body header#header.is-stuck nav#navigation {
+    box-shadow: var(--lt-shadow-stuck);
+    border-block-end: 1px solid var(--lt-ink, #111111);
+  }
+
+  /* Main header row: 68px target height aligned to container max-width */
+  body header#header .header-top {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lt-space-5, 1.25rem);
+    inline-size: 100%;
+    width: 100%;
+    max-inline-size: var(--lt-container-max, 1320px);
+    max-width: var(--lt-container-max, 1320px);
+    min-block-size: var(--lt-header-height, 68px);
+    height: auto;
+    margin-inline: auto;
+    padding-block: 0.5rem;
+    padding-inline: var(--lt-container-pad, clamp(0.75rem, 2vw, 1.5rem));
+    box-sizing: border-box;
+  }
+
+  /* Neutralize Bootstrap clearfix pseudo-elements inside flex row */
+  body header#header .header-top::before,
+  body header#header .header-top::after {
+    content: none;
+    display: none;
+  }
+
+  /* Release Shoptet's equal 1/3-width (430px) columns */
+  body header#header .header-top > .site-name,
+  body header#header .header-top > .site-name-wrapper,
+  body header#header .site-name {
+    flex: 0 0 auto;
+    inline-size: auto;
+    width: auto;
+    max-inline-size: none;
+    margin: 0;
+    padding-block: 0;
+  }
+
+  body header#header .site-name img {
+    display: block;
+    max-block-size: 42px;
+    inline-size: auto;
+  }
+
+  body header#header .header-top > .search,
+  body header#header .search {
+    flex: 1 1 auto;
+    inline-size: auto;
+    width: auto;
+    min-inline-size: 180px;
+    max-inline-size: 38.75rem; /* 620px — matches prototype .search-form */
+    margin: 0 auto;
+    padding-block: 0;
+  }
+
+  body header#header #formSearchForm,
+  body header#header #formSearchForm.search-form {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    margin: 0;
+  }
+
+  body header#header #formSearchForm button[type="submit"],
+  body header#header #formSearchForm .btn {
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  body header#header .header-top > .navigation-buttons,
+  body header#header .navigation-buttons {
+    flex: 0 0 auto;
+    inline-size: auto;
+    width: auto;
+    max-inline-size: none;
+    margin: 0;
+    padding-block: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--lt-space-2, 0.5rem);
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Desktop Cart Button: solid matte black #111111, white icon & text,
+        sharp 0px, green #15803D count badge when non-empty
+     ------------------------------------------------------------------------ */
+  body header#header .navigation-buttons a.cart-count,
+  body header#header .navigation-buttons a.btn.btn-icon.toggle-window.cart-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    inline-size: auto;
+    width: auto;
+    min-inline-size: 44px;
+    min-block-size: 42px;
+    margin: 0;
+    padding: 0.35rem 0.75rem 0.35rem 0.65rem;
+    background-color: var(--lt-ink, #111111);
+    border: 1px solid var(--lt-ink, #111111);
+    border-radius: 0;
+    box-shadow: none;
+    color: #ffffff;
+    font-family: var(--lt-font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--lt-dur-fast) var(--lt-ease),
+                border-color var(--lt-dur-fast) var(--lt-ease),
+                color var(--lt-dur-fast) var(--lt-ease),
+                transform var(--lt-dur-press) var(--lt-ease);
+  }
+
+  body header#header .navigation-buttons a.cart-count::before,
+  body header#header .navigation-buttons a.cart-count::after {
+    color: #ffffff;
+    background: transparent;
+    border: 0;
+  }
+
+  body header#header .navigation-buttons a.cart-count svg {
+    fill: currentColor;
+    stroke: currentColor;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  body header#header .navigation-buttons a.cart-count .cart-price {
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.1;
+    min-inline-size: 9.5ch;
+    text-align: end;
+    border-inline-start: 1px solid var(--lt-dark-border, rgb(255 255 255 / 0.16));
+    padding-inline-start: 0.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  body header#header .navigation-buttons a.cart-count i,
+  body header#header .navigation-buttons a.cart-count .cart-count-badge {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 20px;
+    block-size: 20px;
+    margin: 0;
+    padding-inline: 0.3rem;
+    background-color: var(--lt-buy, #15803d);
+    color: #ffffff;
+    border: 0;
+    border-radius: 0;
+    font-family: var(--lt-font-display);
+    font-style: normal;
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  body header#header .navigation-buttons a.cart-count i:empty,
+  body header#header .navigation-buttons a.cart-count .cart-count-badge:empty {
+    display: none;
+  }
+
+  body header#header .navigation-buttons a.cart-count:active {
+    transform: scale(0.98);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    body header#header .navigation-buttons a.cart-count:hover,
+    body header#header .navigation-buttons a.btn.btn-icon.toggle-window.cart-count:hover {
+      background-color: var(--lt-stone-700, #27272a);
+      border-color: var(--lt-stone-700, #27272a);
+      color: #ffffff;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Primary Navigation Bar: full-width 100% #111111 band, inner menu
+        aligned to --lt-container-max, zero vertical dividers, uppercase type
+     ------------------------------------------------------------------------ */
+  body header#header nav#navigation,
+  body nav#navigation {
+    position: relative;
+    inline-size: 100%;
+    width: 100%;
+    max-inline-size: none;
+    max-width: none;
+    min-block-size: var(--lt-nav-height, 44px);
+    margin: 0;
+    padding: 0;
+    background-color: var(--lt-dark-surface, #111111);
+    border: 0;
+    border-block-end: 1px solid var(--lt-stone-700, #27272a);
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  body nav#navigation .navigation-in,
+  body nav#navigation .navigation-in.menu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    inline-size: 100%;
+    width: 100%;
+    max-inline-size: var(--lt-container-max, 1320px);
+    max-width: var(--lt-container-max, 1320px);
+    min-block-size: var(--lt-nav-height, 44px);
+    margin-inline: auto;
+    padding-block: 0;
+    padding-inline: var(--lt-container-pad, clamp(0.75rem, 2vw, 1.5rem));
+    background-color: transparent;
+    border: 0;
+    box-sizing: border-box;
+  }
+
+  body nav#navigation .navigation-in.menu ul.menu-level-1 {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    min-inline-size: 0;
+    flex: 1 1 auto;
+    background-color: transparent;
+    border: 0;
+  }
+
+  body nav#navigation .navigation-in.menu ul.menu-level-1 > li {
+    flex: 0 0 auto;
+    position: static;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-inline: 0;
+    border-left: 0;
+    border-right: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  /* Remove Shoptet vertical divider pseudo-elements between top-level items */
+  body nav#navigation .navigation-in.menu ul.menu-level-1 > li::before,
+  body nav#navigation .navigation-in.menu ul.menu-level-1 > li::after {
+    content: none;
+    display: none;
+    border: 0;
+  }
+
+  body nav#navigation .navigation-in.menu ul.menu-level-1 > li > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-block-size: var(--lt-nav-height, 44px);
+    padding: 0 0.85rem;
+    background-color: transparent;
+    border: 0;
+    border-inline: 0;
+    border-left: 0;
+    border-right: 0;
+    border-block-start: 0;
+    border-block-end: 2px solid transparent;
+    box-shadow: none;
+    color: var(--lt-dark-ink, #ffffff);
+    font-family: var(--lt-font-display);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  body nav#navigation .navigation-in.menu ul.menu-level-1 > li > a > b {
+    font-family: inherit;
+    font-weight: inherit;
+    font-size: inherit;
+    letter-spacing: inherit;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  body nav#navigation .navigation-in.menu ul.menu-level-1 > li > a:focus-visible,
+  body nav#navigation .navigation-in.menu ul.menu-level-1 > li.active > a,
+  body nav#navigation .navigation-in.menu ul.menu-level-1 > li.exp:focus-within > a {
+    background-color: var(--lt-dark-surface-alt, #1f1f23);
+    border-block-end-color: #ffffff;
+    color: #ffffff;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    body nav#navigation .navigation-in.menu ul.menu-level-1 > li > a:hover,
+    body nav#navigation .navigation-in.menu ul.menu-level-1 > li.exp:hover > a {
+      background-color: var(--lt-dark-surface-alt, #1f1f23);
+      border-block-end-color: #ffffff;
+      color: #ffffff;
+    }
+  }
+
+  /* Keep sale / Akcie link strictly Signal Red on dark (SK + CZ) */
+  body nav#navigation .navigation-in.menu ul.menu-level-1 > li > a[href*="akci"],
+  body nav#navigation .navigation-in.menu ul.menu-level-1 > li > a[href*="akce"],
+  body nav#navigation .navigation-in.menu ul.menu-level-1 > li > a[href*="slevy"],
+  body nav#navigation .navigation-in.menu ul.menu-level-1 > li > a[href*="zlavy"] {
+    color: var(--lt-sale-on-dark, #f87171);
+    font-weight: 700;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    body nav#navigation .navigation-in.menu ul.menu-level-1 > li > a[href*="akci"]:hover,
+    body nav#navigation .navigation-in.menu ul.menu-level-1 > li > a[href*="akce"]:hover,
+    body nav#navigation .navigation-in.menu ul.menu-level-1 > li > a[href*="slevy"]:hover,
+    body nav#navigation .navigation-in.menu ul.menu-level-1 > li > a[href*="zlavy"]:hover {
+      background-color: var(--lt-dark-surface-alt, #1f1f23);
+      border-block-end-color: var(--lt-sale-on-dark, #f87171);
+      color: #fca5a5;
+    }
+  }
+
+  /* Shoptet overflow toggle ("Viac / Více") matched to uppercase nav */
+  body nav#navigation .menu-helper {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    border: 0;
+  }
+
+  body nav#navigation .menu-helper > span {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--lt-nav-height, 44px);
+    padding: 0 0.85rem;
+    border: 0;
+    border-inline: 0;
+    border-block-end: 2px solid transparent;
+    color: var(--lt-dark-ink-muted, #d4d4d8);
+    font-family: var(--lt-font-display);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    body nav#navigation .menu-helper > span:hover {
+      color: #ffffff;
+      background-color: var(--lt-dark-surface-alt, #1f1f23);
+      border-block-end-color: #ffffff;
+    }
+  }
+}
+
+/* Tablet & compact desktop (768px–1199px): compact icon-only cart + tighter nav */
+@media (min-width: 768px) and (max-width: 1199px) {
+  body header#header .navigation-buttons a.cart-count,
+  body header#header .navigation-buttons a.btn.btn-icon.toggle-window.cart-count {
+    min-inline-size: 44px;
+    min-block-size: 42px;
+    padding-inline: 0.65rem;
+    gap: 0.35rem;
+  }
+
+  body header#header .navigation-buttons a.cart-count .cart-price {
+    display: none;
+    min-inline-size: 0;
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+
+  body nav#navigation .navigation-in.menu ul.menu-level-1 > li > a,
+  body nav#navigation .menu-helper > span {
+    padding-inline: 0.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Mobile (<= 767px): Single Fixed 56px #0A0A0A Header Bar
+      - .top-navigation-bar stays pinned at y:0..56px (z-index: 995)
+      - header#header stays pinned at top:50px with height:0 (z-index: 996)
+        so .site-name (y:0..50) & .navigation-buttons a.cart-count (-44px -> y:6..50)
+        stay locked inside the dark bar with search + sharp flat hamburger.
+      - Open search & mobile menu render cleanly below 56px with zero clipping.
+   -------------------------------------------------------------------------- */
 @media (max-width: 767px) {
-  body header#header .navigation-buttons a.cart-count {
+  html {
+    scroll-padding-top: 68px;
+  }
+
+  body {
+    padding-block-start: 56px;
+    padding-top: 56px;
+  }
+
+  body .top-navigation-bar {
+    position: fixed;
+    inset-block-start: 0;
+    top: 0;
+    inset-inline: 0;
+    left: 0;
+    right: 0;
+    display: block;
+    height: 56px;
+    block-size: 56px;
+    min-height: 56px;
+    min-block-size: 56px;
+    margin: 0;
+    padding: 0;
+    background-color: var(--lt-dark-bg, #0a0a0a);
+    color: var(--lt-dark-ink, #ffffff);
+    border: 0;
+    border-block-end: 1px solid var(--lt-dark-border, rgb(255 255 255 / 0.16));
+    box-shadow: none;
+    z-index: 995;
+  }
+
+  body .top-navigation-bar .container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 56px;
+    block-size: 56px;
+    min-height: 56px;
+    min-block-size: 56px;
+    margin: 0;
+    padding-block: 0;
+    padding-inline: 0.5rem;
+    background: transparent;
+  }
+
+  body .top-navigation-bar .container::before,
+  body .top-navigation-bar .container::after {
+    content: none;
+    display: none;
+  }
+
+  /* Keep search + hamburger locked inside the 56px bar; remove round grey pill */
+  body .top-navigation-bar .responsive-tools,
+  body.scrolled .top-navigation-bar .responsive-tools {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.125rem;
+    height: 56px;
+    block-size: 56px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  body .top-navigation-bar .responsive-tools a,
+  body .top-navigation-bar .responsive-tools button,
+  body .top-navigation-bar .responsive-tools .toggle-window,
+  body .top-navigation-bar .responsive-tools .hamburger,
+  body .top-navigation-bar .responsive-tools [data-target="navigation"],
+  body .top-navigation-bar .responsive-tools [data-target="search"],
+  body.scrolled .top-navigation-bar .responsive-tools a,
+  body.scrolled .top-navigation-bar .responsive-tools button,
+  body.scrolled .top-navigation-bar .responsive-tools .toggle-window,
+  body.scrolled .top-navigation-bar .responsive-tools .hamburger {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 44px;
+    block-size: 44px;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: #ffffff;
+  }
+
+  body .top-navigation-bar .responsive-tools a::before,
+  body .top-navigation-bar .responsive-tools button::before,
+  body .top-navigation-bar .responsive-tools a::after,
+  body .top-navigation-bar .responsive-tools button::after {
+    border-radius: 0;
+    box-shadow: none;
+    color: #ffffff;
+  }
+
+  body .top-navigation-bar .responsive-tools a:active,
+  body .top-navigation-bar .responsive-tools button:active,
+  body .top-navigation-bar .responsive-tools .toggle-window:active,
+  body .top-navigation-bar .responsive-tools .hamburger:active {
+    background-color: rgb(255 255 255 / 0.12);
+    border-radius: 0;
+    color: #ffffff;
+  }
+
+  /* Pin zero-height header#header at y:50px so Shoptet-pulled logo & cart stay
+     locked inside the fixed 56px bar; pass taps through empty wrapper space. */
+  body header#header {
+    position: fixed;
+    inset-block-start: 50px;
+    top: 50px;
+    inset-inline: 0;
+    left: 0;
+    right: 0;
+    container-type: normal;
+    height: 0;
+    block-size: 0;
+    min-height: 0;
+    min-block-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    background-color: transparent;
+    box-shadow: none;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 996;
+  }
+
+  body header#header .container.navigation-wrapper,
+  body header#header .navigation-wrapper,
+  body header#header .header-top,
+  body header#header .navigation-buttons,
+  body header#header.is-stuck .navigation-wrapper,
+  body header#header.is-stuck .header-top {
+    height: 0;
+    block-size: 0;
+    min-height: 0;
+    min-block-size: 0;
+    margin-block: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    background-color: transparent;
+    box-shadow: none;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  body header#header .site-name {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: #ffffff;
+  }
+
+  body header#header .site-name a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 50px;
+    color: #ffffff;
+    background: transparent;
+    text-decoration: none;
+    pointer-events: auto;
+  }
+
+  body header#header .site-name img {
+    display: block;
+    max-block-size: 30px;
+    max-inline-size: min(116px, 34vw);
+    inline-size: auto;
+    block-size: auto;
+    object-fit: contain;
+    filter: invert(1);
+  }
+
+  /* Cart icon centered vertically at y:6..50px inside the 56px dark bar */
+  body header#header .navigation-buttons a,
+  body header#header .navigation-buttons button,
+  body header#header .navigation-buttons a.cart-count,
+  body header#header .navigation-buttons a.btn.btn-icon.toggle-window.cart-count {
     position: absolute;
     inset-block-start: -44px;
     top: -44px;
     margin-block: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    padding: 0 0.35rem;
+    background: transparent;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: #ffffff;
+    pointer-events: auto;
+  }
+
+  body header#header .navigation-buttons a.cart-count i,
+  body header#header .navigation-buttons a.cart-count .cart-count-badge {
+    background-color: var(--lt-buy, #15803d);
+    color: #ffffff;
+    border: 0;
+    border-radius: 0;
+  }
+
+  body header#header .navigation-buttons a.cart-count i:empty,
+  body header#header .navigation-buttons a.cart-count .cart-count-badge:empty {
+    display: none;
+  }
+
+  body header#header .navigation-buttons a.cart-count:active {
+    background-color: rgb(255 255 255 / 0.12);
+    border-radius: 0;
+    color: #ffffff;
+  }
+
+  /* Closed overlays take zero flow space */
+  body:not(.search-window-visible) header#header .search {
+    display: none;
+  }
+
+  body:not(.navigation-window-visible) header#header nav#navigation:not(.in):not(.visible) {
+    display: none;
+  }
+
+  /* Open search & mobile menu render cleanly below the fixed 56px dark bar */
+  body.search-window-visible header#header,
+  body.navigation-window-visible header#header {
+    z-index: 1010;
+  }
+
+  body.search-window-visible header#header .search {
+    display: block;
+    position: fixed;
+    inset-block-start: 56px;
+    top: 56px;
+    inset-inline: 0;
+    left: 0;
+    right: 0;
+    z-index: 1010;
+    background-color: var(--lt-surface, #ffffff);
+    padding: var(--lt-space-3, 0.75rem);
+    border-block-end: 1px solid var(--lt-ink, #111111);
+    box-shadow: var(--lt-shadow-menu);
+    overflow: visible;
+    pointer-events: auto;
+  }
+
+  body.navigation-window-visible header#header nav#navigation,
+  body header#header nav#navigation.in,
+  body header#header nav#navigation.visible {
+    display: block;
+    position: fixed;
+    inset-block: 56px 0;
+    top: 56px;
+    bottom: 0;
+    inset-inline: 0;
+    left: 0;
+    right: 0;
+    z-index: 1010;
+    background-color: var(--lt-dark-surface, #111111);
+    border: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-block-end: max(var(--lt-space-6, 1.5rem), env(safe-area-inset-bottom, 0px));
+    pointer-events: auto;
+  }
+}
+
+/* Extra narrow phones (320px–374px): keep logo & tools cleanly separated */
+@media (max-width: 374px) {
+  body header#header .site-name img {
+    max-block-size: 26px;
+    max-inline-size: 98px;
+  }
+
+  body header#header .navigation-buttons a,
+  body header#header .navigation-buttons button,
+  body header#header .navigation-buttons a.cart-count {
+    padding-inline: 0.25rem;
+  }
+}
+
+/* ==========================================================================
+   LaTerasa — Patch: Homepage Polish & Category SVG Icons (fix-hp-polish.css)
+   Target: Shoptet Classic (template-11) — 834866.myshoptet.com
+   Scope:  Pure CSS upgrade for .lt-hp (TinyMCE-safe; ZERO edits to HTML).
+           Append after Section 18 (.lt-hp-*) in shoptet/custom.css.
+   Goals:
+   1. Replace PLYN / TEPLO / CAMP / OBAL text monograms in .lt-hp-cats
+      tiles 2, 3, 4, 6 with exact geometric SVG icons from prototype/index.html
+      using CSS mask-image (-webkit- fallback) + token background-color so
+      icons darken cleanly on desktop hover and adapt to forced-colors.
+   2. Re-tune .lt-hp-* proportions for full 1280–1320px desktop width
+      (1920px / 1440px viewports), clean 768px tablet symmetry (zero orphans),
+      and 390px mobile alignment + ~2.4–2.6 tile horizontal snap-scroll peek.
+   3. Zero !important declarations; sharp 0px German Hardware geometry.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Wrapper Alignment & Full-Width Fluidity (.welcome-wrapper:has(.lt-hp))
+      Aligns .lt-hp flush with .benefitBanner and #products-1 on all viewports
+      and clears the stray bottom hairline above the dark #0A0A0A footer.
+   -------------------------------------------------------------------------- */
+.content-wrapper.homepage-box.welcome-wrapper:has(.lt-hp) {
+  background-color: var(--lt-bg, #ffffff);
+  border-block: 0;
+  margin-block-start: var(--lt-space-4, 1rem);
+  padding-block: 0 var(--lt-space-10, 2.5rem);
+  padding-inline: 0;
+}
+
+.content-wrapper.homepage-box.welcome-wrapper:has(.lt-hp) .welcome {
+  inline-size: 100%;
+  max-inline-size: none;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+.lt-hp {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  margin-inline: 0;
+  margin-block: 0 var(--lt-space-4, 1rem);
+  padding-inline: 0;
+}
+
+.lt-hp h2,
+.lt-hp h3 {
+  text-wrap: balance;
+}
+
+.lt-hp p {
+  text-wrap: pretty;
+}
+
+/* --------------------------------------------------------------------------
+   2. Section Headings (.lt-hp-head) — Full-Width Rhythm
+   -------------------------------------------------------------------------- */
+.lt-hp-head {
+  margin-block: 36px 18px;
+  padding-block-end: 10px;
+}
+
+body .lt-hp .lt-hp-head h2 {
+  font-size: clamp(1.25rem, 1.05rem + 0.5vw, 1.5rem);
+}
+
+@media (min-width: 992px) {
+  .lt-hp-head {
+    margin-block: 44px 20px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Category Strip (.lt-hp-cats) — Monochrome SVG Data-URI Icons
+      Tiles 2 (Plynové grily), 3 (Terasové ohrievače), 4 (Camping variče),
+      and 6 (Obaly a údržba) match prototype/index.html lines 331–379 verbatim.
+   -------------------------------------------------------------------------- */
+body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(2) .lt-hp-cat-monogram,
+body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(3) .lt-hp-cat-monogram,
+body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(4) .lt-hp-cat-monogram,
+body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(6) .lt-hp-cat-monogram {
+  display: block;
+  flex: 0 0 auto;
+  inline-size: 36px;
+  block-size: 36px;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  overflow: hidden;
+  white-space: nowrap;
+  border-radius: 0;
+  background-color: var(--lt-ink-secondary, #3f3f46);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition: background-color var(--lt-dur-fast, 140ms) var(--lt-ease);
+}
+
+/* Tile 2: Plynové grily (flame + grill tripod) */
+body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(2) .lt-hp-cat-monogram {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%233f3f46'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M12%203c2%202.6%204%204.7%204%207.6a4%204%200%200%201-8%200C8%207.7%2010%205.6%2012%203z'%2F%3E%3Cpath%20d%3D'M5%2017h14M7%2017l-1%204M17%2017l1%204M8%2021h8'%2F%3E%3C%2Fsvg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%233f3f46'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M12%203c2%202.6%204%204.7%204%207.6a4%204%200%200%201-8%200C8%207.7%2010%205.6%2012%203z'%2F%3E%3Cpath%20d%3D'M5%2017h14M7%2017l-1%204M17%2017l1%204M8%2021h8'%2F%3E%3C%2Fsvg%3E");
+}
+
+/* Tile 3: Terasové ohrievače (patio mushroom heater) */
+body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(3) .lt-hp-cat-monogram {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%233f3f46'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M6%205h12l-1.5%202h-9z'%2F%3E%3Cpath%20d%3D'M12%207v11M9%2018h6l1.5%203h-9z'%2F%3E%3Cpath%20d%3D'M4.5%209.5%206.5%2011M19.5%209.5%2017.5%2011'%2F%3E%3C%2Fsvg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%233f3f46'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M6%205h12l-1.5%202h-9z'%2F%3E%3Cpath%20d%3D'M12%207v11M9%2018h6l1.5%203h-9z'%2F%3E%3Cpath%20d%3D'M4.5%209.5%206.5%2011M19.5%209.5%2017.5%2011'%2F%3E%3C%2Fsvg%3E");
+}
+
+/* Tile 4: Camping variče (portable stove) */
+body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(4) .lt-hp-cat-monogram {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%233f3f46'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M4%2013h16v3a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2z'%2F%3E%3Cpath%20d%3D'M8%2010h8M12%207v3M7%2018l-1%203M17%2018l1%203'%2F%3E%3C%2Fsvg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%233f3f46'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M4%2013h16v3a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2z'%2F%3E%3Cpath%20d%3D'M8%2010h8M12%207v3M7%2018l-1%203M17%2018l1%203'%2F%3E%3C%2Fsvg%3E");
+}
+
+/* Tile 6: Obaly a údržba (weatherproof grill cover) */
+body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(6) .lt-hp-cat-monogram {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%233f3f46'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M7%205h10l2%204v10a2%202%200%200%201-2%202H7a2%202%200%200%201-2-2V9z'%2F%3E%3Cpath%20d%3D'M9%205V3.5M15%205V3.5M9%2012h6'%2F%3E%3C%2Fsvg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'%233f3f46'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M7%205h10l2%204v10a2%202%200%200%201-2%202H7a2%202%200%200%201-2-2V9z'%2F%3E%3Cpath%20d%3D'M9%205V3.5M15%205V3.5M9%2012h6'%2F%3E%3C%2Fsvg%3E");
+}
+
+/* Focus-visible parity for icon tiles */
+body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(2):focus-visible .lt-hp-cat-monogram,
+body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(3):focus-visible .lt-hp-cat-monogram,
+body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(4):focus-visible .lt-hp-cat-monogram,
+body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(6):focus-visible .lt-hp-cat-monogram {
+  background-color: var(--lt-ink, #111111);
+}
+
+/* Desktop hover: subtly darken icon from --lt-ink-secondary to --lt-ink */
+@media (hover: hover) and (pointer: fine) {
+  body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(2):hover .lt-hp-cat-monogram,
+  body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(3):hover .lt-hp-cat-monogram,
+  body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(4):hover .lt-hp-cat-monogram,
+  body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(6):hover .lt-hp-cat-monogram {
+    background-color: var(--lt-ink, #111111);
+  }
+}
+
+/* Scale studio padding & icon slightly at full 1280px+ 8-column width */
+@media (min-width: 1100px) {
+  .lt-hp-cats {
+    gap: 14px;
+  }
+
+  .lt-hp-cat-thumb {
+    padding: 12px;
+  }
+
+  body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(2) .lt-hp-cat-monogram,
+  body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(3) .lt-hp-cat-monogram,
+  body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(4) .lt-hp-cat-monogram,
+  body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(6) .lt-hp-cat-monogram {
+    inline-size: 40px;
+    block-size: 40px;
+  }
+}
+
+/* Keep cover photos full-bleed at all widths */
+.lt-hp-cat-thumb.lt-hp-cover,
+.lt-hp-cat-thumb:has(img.lt-hp-cover) {
+  padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. Full-Width 1280–1320px Proportions (.lt-hp-grid-4, .lt-hp-bundle,
+      .lt-hp-mid-banners, .lt-hp-parts, .lt-hp-grid-3, .lt-hp-split)
+   -------------------------------------------------------------------------- */
+
+/* Space selector (4-col) */
+body .lt-hp .lt-hp-card-media img {
+  object-position: center 40%;
+}
+
+@media (min-width: 1100px) {
+  .lt-hp-grid-4 {
+    gap: 20px;
+  }
+
+  .lt-hp-card-body {
+    padding: 14px 0 16px;
+    gap: 5px;
+  }
+}
+
+/* Starter Set / Bundle showcase: scale image & copy measure for 530px+ well */
+@media (min-width: 992px) {
+  .lt-hp-bundle {
+    margin-block-start: 40px;
+  }
+
+  .lt-hp-bundle-media {
+    min-block-size: 320px;
+    padding: 28px 36px;
+  }
+
+  .lt-hp-bundle-media img {
+    max-block-size: 300px;
+  }
+
+  .lt-hp-bundle-body {
+    padding: 36px 44px;
+    gap: 18px;
+  }
+
+  body .lt-hp .lt-hp-bundle-body h2,
+  body .lt-hp .lt-hp-bundle-body h3 {
+    max-inline-size: 32ch;
+  }
+
+  .lt-hp-bundle-body ul {
+    max-inline-size: 62ch;
+    gap: 9px;
+  }
+
+  .lt-hp-bundle-foot {
+    padding-block-start: 16px;
+    gap: 16px;
+  }
+}
+
+@media (min-width: 480px) {
+  body .content-wrapper.welcome-wrapper .lt-hp a.lt-hp-btn,
+  body .content-wrapper .lt-hp a.lt-hp-btn,
+  body .lt-hp a.lt-hp-btn {
+    align-self: center;
+    min-block-size: 46px;
+    padding-inline: 24px;
+  }
+}
+
+/* Dual mid-page banners: equal heights & crisp 44/56 media framing */
+.lt-hp-mid-banner {
+  align-items: stretch;
+  height: 100%;
+}
+
+.lt-hp-mid-media {
+  position: relative;
+}
+
+@media (max-width: 1099px) {
+  .lt-hp-mid-banner {
+    grid-template-rows: auto 1fr;
+  }
+}
+
+@media (min-width: 1100px) {
+  .lt-hp-mid-banners {
+    gap: 20px;
+    margin-block-start: 40px;
+  }
+
+  .lt-hp-mid-media {
+    min-block-size: 216px;
+  }
+
+  body .lt-hp .lt-hp-mid-media img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .lt-hp-mid-body {
+    padding: 24px 28px;
+    gap: 8px;
+  }
+}
+
+/* Spare parts quick bar: sleek single-row hairline strip on desktop */
+@media (min-width: 992px) {
+  .lt-hp-parts {
+    flex-wrap: nowrap;
+    gap: 12px 24px;
+    margin-block-start: 24px;
+    padding: 8px 0;
+  }
+
+  .lt-hp-parts-links {
+    flex-wrap: nowrap;
+    gap: 0 22px;
+  }
+
+  body .lt-hp .lt-hp-parts a {
+    min-block-size: 36px;
+    padding-block: 4px;
+    border-block-end: 0;
+  }
+
+  body .lt-hp .lt-hp-parts a:focus-visible {
+    border-block-end: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  body .lt-hp .lt-hp-parts a.lt-hp-parts-more {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    border-block-end: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@media (min-width: 992px) and (hover: hover) and (pointer: fine) {
+  body .lt-hp .lt-hp-parts a:hover {
+    border-block-end: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* Guide grid (3-col): eliminate 2+1 orphan at 768px tablet */
+@media (max-width: 767px) {
+  .lt-hp-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .lt-hp-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (min-width: 992px) {
+  .lt-hp-grid-3 {
+    gap: 24px;
+  }
+
+  .lt-hp-guide-body {
+    padding: 14px 0 18px;
+  }
+}
+
+body .lt-hp .lt-hp-guide-media img {
+  object-position: center 40%;
+}
+
+/* Brand dark panel + Overené zákazníkmi split: balanced height & padding */
+.lt-hp-split {
+  align-items: stretch;
+}
+
+.lt-hp-light p {
+  max-inline-size: 56ch;
+}
+
+@media (min-width: 992px) {
+  .lt-hp-split {
+    margin-block-start: 44px;
+  }
+
+  .lt-hp-dark,
+  .lt-hp-light {
+    padding: 36px;
+    gap: 18px;
+  }
+
+  .lt-hp-mark {
+    min-block-size: 46px;
+  }
+
+  .lt-hp-facts {
+    padding-block-start: 16px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Mobile Refinements (<= 767px / <= 560px)
+      - Flush alignment with #products-1 and .benefitBanner
+      - Snap-scroll .lt-hp-cats peek showing ~2.4–2.6 tiles at 360–390px
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .content-wrapper.homepage-box.welcome-wrapper:has(.lt-hp) {
+    margin-block-start: var(--lt-space-2, 0.5rem);
+    padding-block: var(--lt-space-3, 0.75rem) var(--lt-space-8, 2rem);
+    padding-inline: 0;
+  }
+
+  body .lt-hp .lt-hp-head a {
+    min-block-size: 44px;
+    padding-block: 10px 4px;
+  }
+
+  .lt-hp-bundle-media {
+    min-block-size: 210px;
+    padding: 20px;
+  }
+
+  .lt-hp-bundle-media img {
+    max-block-size: 220px;
+  }
+}
+
+@media (max-width: 560px) {
+  .lt-hp-cats {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 10px;
+    padding-block-end: 6px;
+    padding-inline-end: 2px;
+    scrollbar-width: thin;
+  }
+
+  /* 132px tiles show ~2.6 tiles on 390px and ~2.4 on 360px as a clear scroll cue */
+  body .lt-hp a.lt-hp-cat {
+    flex: 0 0 132px;
+    scroll-snap-align: start;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Reduced Motion & Forced Colors Safety for SVG Mask Icons
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(2) .lt-hp-cat-monogram,
+  body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(3) .lt-hp-cat-monogram,
+  body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(4) .lt-hp-cat-monogram,
+  body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(6) .lt-hp-cat-monogram {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(2) .lt-hp-cat-monogram,
+  body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(3) .lt-hp-cat-monogram,
+  body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(4) .lt-hp-cat-monogram,
+  body .lt-hp .lt-hp-cats > a.lt-hp-cat:nth-child(6) .lt-hp-cat-monogram {
+    background-color: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+/* ==========================================================================
+   LaTerasa — Parity Patch: Container Alignment, Welcome/Title & Product Cards
+   Target: Live Shoptet Classic (template-11, 834866.myshoptet.com)
+   Mirrors: prototype/shared.css (.container, .section-head, .pcard)
+   File: .swarm-patches/fix-grid-products.css
+   Notes:
+   - Defeats Shoptet main-11.less max-width: 800px trap on .welcome > *
+   - Aligns .banners-row, .benefitBanner, .homepage-group-title, #products-1,
+     and .welcome-wrapper .lt-hp to ONE canonical container gutter
+     (max-inline-size: var(--lt-container-max, 1320px),
+      padding-inline: var(--lt-container-pad, clamp(0.75rem, 2vw, 1.5rem)))
+   - Hides generic "Vitajte v našom obchode" when .lt-hp is present
+   - Kills Shoptet font-shoptet ">" chevron glyph inside card Do košíka button
+   - Tightens .p-in-in / a.name / .ratings-wrapper vertical whitespace
+   - Uses @container lt-pcard for horizontal price + compact CTA on cards >= 260px
+     and clean stacked layout on narrow tablet/mobile cards (< 260px)
+   - All :hover states gated behind @media (hover: hover) and (pointer: fine)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Canonical Container & Homepage Wrapper Alignment
+      Fixes: 800px .welcome trap, 5px .benefitBanner/#products-1 desktop drift,
+             16.8px mobile inset on .welcome / .lt-hp
+   -------------------------------------------------------------------------- */
+body .container {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--lt-container-max, 1320px);
+  margin-inline: auto;
+  padding-inline: var(--lt-container-pad, clamp(0.75rem, 2vw, 1.5rem));
+}
+
+/* Prevent double horizontal padding if Shoptet nests .container inside .container */
+body .content-wrapper .container .container {
+  max-inline-size: none;
+  padding-inline: 0;
+}
+
+/* Kill Shoptet's outer 19px (desktop) / 2% (7.8px mobile) .content-wrapper-in pad */
+body .content-wrapper .content-wrapper-in:has(> .container) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: none;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+/* Fallback if a homepage box renders without an inner .container wrapper */
+body .content-wrapper.homepage-box > .content-wrapper-in:not(:has(> .container)) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--lt-container-max, 1320px);
+  margin-inline: auto;
+  padding-inline: var(--lt-container-pad, clamp(0.75rem, 2vw, 1.5rem));
+}
+
+/* Remove stray 5px / 10px horizontal gutters on homepage inner wrappers */
+body .content-wrapper.homepage-box .content-inner,
+body .content-wrapper.homepage-box #content,
+body .content-wrapper.homepage-box main#content,
+body .banners-row,
+body .benefitBanner.position--benefitHomepage,
+body .content-wrapper.homepage-box [id^="products-"],
+body .content-wrapper.homepage-box .products-wrapper {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: none;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+/* Defeat Shoptet main-11.less max-width: 800px + centered text + mobile inset */
+body .container > .welcome-wrapper,
+body .content-wrapper.homepage-box.welcome-wrapper .container > .welcome-wrapper {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: none;
+  margin-inline: 0;
+  padding-inline: 0;
+  background: transparent;
+  border: 0;
+}
+
+body .welcome-wrapper .welcome,
+body .welcome-wrapper .welcome > *,
+body .welcome-wrapper .welcome > div,
+body .welcome-wrapper .welcome > .h1,
+body .welcome-wrapper .welcome > h1,
+body .welcome-wrapper .welcome > p,
+body .welcome-wrapper .lt-hp {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: none;
+  margin-inline: 0;
+  padding-inline: 0;
+  text-align: start;
+}
+
+/* --------------------------------------------------------------------------
+   2. Hide Generic "Vitajte v našom obchode" & Tighten .welcome-wrapper:has(.lt-hp)
+   -------------------------------------------------------------------------- */
+body .welcome-wrapper:has(.lt-hp) .welcome > .h1[data-testid="eshopHeader"],
+body .welcome-wrapper:has(.lt-hp) [data-testid="eshopHeader"] {
+  display: none;
+}
+
+body .content-wrapper.homepage-box.welcome-wrapper:has(.lt-hp) {
+  background-color: var(--lt-bg, #ffffff);
+  border-block: 0;
+  margin-block-start: var(--lt-space-4, 1rem);
+  padding-block: 0 var(--lt-space-8, 2rem);
+}
+
+body .welcome-wrapper:has(.lt-hp) .container > .welcome-wrapper,
+body .welcome-wrapper:has(.lt-hp) .welcome,
+body .welcome-wrapper:has(.lt-hp) .welcome > div:has(> .lt-hp),
+body .welcome-wrapper:has(.lt-hp) .lt-hp {
+  margin-block-start: 0;
+  padding-block-start: 0;
+}
+
+/* Keep .homepage-box bottom spacing tight before .lt-hp Kategórie */
+body .content-wrapper.homepage-box:has(#products-1) {
+  padding-block-end: var(--lt-space-4, 1rem);
+}
+
+/* --------------------------------------------------------------------------
+   3. Section Heading "Akčný tovar" (.homepage-group-title)
+      Mirrors prototype/shared.css (.section-head + .section-head__title)
+   -------------------------------------------------------------------------- */
+body .homepage-group-title::before,
+body .homepage-group-title::after {
+  content: none;
+  display: none;
+}
+
+body .homepage-group-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--lt-space-2, 0.5rem) var(--lt-space-4, 1rem);
+  inline-size: 100%;
+  margin-block: 0 1.25rem;
+  margin-inline: 0;
+  padding-block: 0 0.65rem;
+  padding-inline: 0;
+  border-block-end: 1px solid var(--lt-border, #e4e4e7);
+  font-family: var(--lt-font-display);
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--lt-ink, #111111);
+  text-align: start;
+}
+
+/* --------------------------------------------------------------------------
+   4. Product Grid Rhythm (4-col desktop, 3-col tablet, 2-col mobile)
+      Single-card rows stay 1 column wide — never stretch to 100%
+   -------------------------------------------------------------------------- */
+body .products.products-block::before,
+body .products.products-block::after {
+  content: none;
+  display: none;
+}
+
+body .products.products-block {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--lt-space-5, 1.25rem) var(--lt-grid-gap-sm, 0.75rem);
+  align-items: stretch;
+  inline-size: 100%;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+@media (min-width: 768px) {
+  body .products.products-block {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--lt-space-6, 1.5rem) var(--lt-space-4, 1rem);
+  }
+}
+
+@media (min-width: 1200px) {
+  body .products.products-block {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--lt-space-8, 2rem) var(--lt-grid-gap, 1.25rem);
+  }
+}
+
+body .products.products-block > .product {
+  display: flex;
+  inline-size: auto;
+  max-inline-size: none;
+  min-inline-size: 0;
+  float: none;
+  clear: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  grid-column: auto;
+}
+
+/* --------------------------------------------------------------------------
+   5. Product Card (.p) — Prototype .pcard Parity + Container Query Footer
+   -------------------------------------------------------------------------- */
+/* Kill Bootstrap 3 clearfix pseudo-elements that create phantom flex gaps */
+body .products.products-block .p::before,
+body .products.products-block .p::after,
+body .products.products-block .p-in::before,
+body .products.products-block .p-in::after,
+body .products.products-block .p-in-in::before,
+body .products.products-block .p-in-in::after,
+body .products.products-block .ratings-wrapper::before,
+body .products.products-block .ratings-wrapper::after,
+body .products.products-block .p-bottom::before,
+body .products.products-block .p-bottom::after,
+body .products.products-block .p-bottom > div::before,
+body .products.products-block .p-bottom > div::after,
+body .products.products-block .prices::before,
+body .products.products-block .prices::after,
+body .products.products-block .p-tools::before,
+body .products.products-block .p-tools::after {
+  content: none;
+  display: none;
+}
+
+body .products.products-block .product .p {
+  container-type: inline-size;
+  container-name: lt-pcard;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 0 0 var(--lt-space-3, 0.75rem);
+  margin: 0;
+  text-align: start;
+  background-color: var(--lt-card-bg, #ffffff);
+  border: 0;
+  border-block-end: 1px solid var(--lt-border, #e4e4e7);
+  border-radius: 0;
+  box-shadow: none;
+  transition: border-color var(--lt-dur-fast, 140ms) var(--lt-ease, ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body .products.products-block .product .p:hover {
+    border-block-end-color: var(--lt-ink, #111111);
+    box-shadow: none;
+  }
+}
+
+/* Sharp 0px corner flags matching prototype .pcard__flags (max 1 visible) */
+body .products.products-block .p .flags {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+body .products.products-block .p .flags .flag:nth-child(n + 2) {
+  display: none;
+}
+
+body .products.products-block .p .flag {
+  border-radius: 0;
+  font-family: var(--lt-font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.5rem;
+}
+
+/* Defeat ALL Shoptet equalHeights JS inline heights & min-heights inside card */
+body .products.products-block .product .p,
+body .products.products-block .product .p .p-code,
+body .products.products-block .product .p .p-in,
+body .products.products-block .product .p .p-in .p-in-in,
+body .products.products-block .product .p .p-in .ratings-wrapper,
+body .products.products-block .product .p .p-in .availability,
+body .products.products-block .product .p .p-in .p-bottom,
+body .products.products-block .product .p .p-in .p-bottom > div,
+body .products.products-block .product .p .p-in .p-bottom .p-desc {
+  height: auto !important;
+  block-size: auto !important;
+  min-height: 0 !important;
+  min-block-size: 0;
+  max-height: none !important;
+  max-block-size: none !important;
+}
+
+/* Tighten vertical density: image -> SKU -> 2-line title -> stock -> desc -> footer */
+body .products.products-block .product .p > span.p-code,
+body .products.products-block .product .p .p-code {
+  padding: 0.625rem 0 0;
+  margin: 0;
+  line-height: 1.2;
+}
+
+body .products.products-block .product .p > .p-in {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  flex: 1 1 auto;
+  gap: 0.25rem;
+  padding: 0.625rem 0 0;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+body .products.products-block .product .p:has(> .p-code) > .p-in {
+  padding-block-start: 0.2rem;
+}
+
+body .products.products-block .product .p .p-in .p-in-in {
+  position: static;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  flex: 0 0 auto;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+
+body .products.products-block .product .p a.name {
+  position: static;
+  inset: auto;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  height: auto !important;
+  block-size: auto !important;
+  min-height: calc(1.28em * 2) !important;
+  min-block-size: calc(1.28em * 2);
+  max-height: none !important;
+  margin: 0;
+  padding: 0;
+  font-family: var(--lt-font-display);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: var(--lt-ink, #111111);
+  text-align: start;
+}
+
+body .products.products-block .product .p .ratings-wrapper {
+  position: static;
+  inset: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.2rem 0.5rem;
+  margin: 0;
+  padding: 0;
+  line-height: 1.25;
+}
+
+body .products.products-block .product .p .availability {
+  position: static;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  font-size: 0.78125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: start;
+  color: var(--lt-buy, #15803d);
+}
+
+/* Collapse empty description so CSS Grid leaves zero phantom gap */
+body .products.products-block .product .p .p-in .p-bottom .p-desc:empty,
+body .products.products-block .p-bottom .p-desc:empty {
+  display: none;
+}
+
+/* Bottom offer footer: horizontal price + compact CTA on cards >= 260px */
+body .products.products-block .product .p .p-in .p-bottom,
+body .products.products-block .p-bottom {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex: 1 0 auto;
+  margin: 0;
+  padding-block-start: 0.45rem;
+  padding-inline: 0;
+  inline-size: 100%;
+}
+
+body .products.products-block .product .p .p-in .p-bottom > div,
+body .products.products-block .product .p .p-in .p-bottom > div[data-micro="offer"],
+body .products.products-block .p-bottom > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "desc desc"
+    "price tools";
+  align-items: end;
+  align-content: end;
+  column-gap: var(--lt-space-2, 0.5rem);
+  row-gap: 0.45rem;
+  flex: 1 0 auto;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+}
+
+body .products.products-block .product .p .p-in .p-bottom .p-desc,
+body .products.products-block .p-bottom .p-desc {
+  grid-area: desc;
+  margin: 0;
+  padding: 0;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--lt-ink-muted, #52525b);
+}
+
+body .products.products-block .product .p .p-in .p-bottom .prices,
+body .products.products-block .p-bottom .prices {
+  grid-area: price;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  column-gap: 0.4rem;
+  row-gap: 0.1rem;
+  inline-size: auto;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  text-align: start;
+}
+
+body .products.products-block .p-bottom .price-final,
+body .products.products-block .p-bottom .price-final strong {
+  font-family: var(--lt-font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--lt-ink, #111111);
+  white-space: nowrap;
+}
+
+body .products.products-block .product .p .p-in .p-bottom .p-tools,
+body .products.products-block .p-bottom .p-tools {
+  grid-area: tools;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  inline-size: auto;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Beats custom.css lines 4870-4885 (specificity 0,6,2+) */
+body .products.products-block .product .p .p-in .p-bottom .p-tools form.pr-action,
+body .products.products-block .p-bottom .p-tools form.pr-action {
+  position: static;
+  inset: auto;
+  display: inline-flex;
+  flex: 0 0 auto;
+  inline-size: auto;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body .products.products-block .product .p .p-in .p-bottom .p-tools .btn,
+body .products.products-block .product .p .p-in .p-bottom .p-tools .btn.btn-cart,
+body .products.products-block .product .p .p-in .p-bottom .p-tools button.btn.btn-cart.add-to-cart-button,
+body .products.products-block .product .p .p-in .p-bottom .p-tools a.btn.btn-cart {
+  position: static;
+  inset: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  inline-size: auto;
+  min-inline-size: 0;
+  min-block-size: var(--lt-btn-height-sm, 36px);
+  margin: 0;
+  padding: 0.4rem 0.9rem;
+  border-radius: 0;
+  font-family: var(--lt-font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-indent: 0;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+/* Keep Conversion Green strictly on Cart / Buy buttons; secondary Detail stays outlined */
+body .products.products-block .product .p .p-in .p-bottom .p-tools .btn.btn-cart,
+body .products.products-block .product .p .p-in .p-bottom .p-tools button.add-to-cart-button,
+body .products.products-block .product .p .p-in .p-bottom .p-tools a.btn-cart {
+  background-color: var(--lt-buy, #15803d);
+  border: 1px solid var(--lt-buy, #15803d);
+  color: #ffffff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body .products.products-block .product .p .p-in .p-bottom .p-tools .btn.btn-cart:hover,
+  body .products.products-block .product .p .p-in .p-bottom .p-tools button.add-to-cart-button:hover,
+  body .products.products-block .product .p .p-in .p-bottom .p-tools a.btn-cart:hover {
+    background-color: var(--lt-buy-hover, #146c34);
+    border-color: var(--lt-buy-hover, #146c34);
+    color: #ffffff;
+  }
+}
+
+body .products.products-block .product .p .p-in .p-bottom .p-tools a.btn:not(.btn-cart):not(.add-to-cart-button) {
+  background-color: var(--lt-surface, #ffffff);
+  border: 1px solid var(--lt-ink, #111111);
+  color: var(--lt-ink, #111111);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body .products.products-block .product .p .p-in .p-bottom .p-tools a.btn:not(.btn-cart):not(.add-to-cart-button):hover {
+    background-color: var(--lt-surface-subtle, #f4f4f5);
+    border-color: var(--lt-ink, #111111);
+    color: var(--lt-ink, #111111);
+  }
+}
+
+body .products.products-block .product .p .p-in .p-bottom .p-tools .btn-cart > span,
+body .products.products-block .product .p .p-in .p-bottom .p-tools button.add-to-cart-button > span {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  line-height: 1.1;
+}
+
+/* Kill Shoptet font-shoptet-11.css giant white ">" chevron pseudo-element */
+body .products.products-block .p-bottom .p-tools .btn-cart::before,
+body .products.products-block .p-bottom .p-tools .btn-cart::after,
+body .products.products-block .p-bottom .p-tools button.add-to-cart-button::before,
+body .products.products-block .p-bottom .p-tools button.add-to-cart-button::after,
+body .products.products-block .p-bottom .p-tools a.btn-cart::before,
+body .products.products-block .p-bottom .p-tools a.btn-cart::after,
+body .products.products-block .p-bottom .p-tools .btn-cart > span::before,
+body .products.products-block .p-bottom .p-tools .btn-cart > span::after,
+body .products.products-block .p-bottom .p-tools button.add-to-cart-button > span::before,
+body .products.products-block .p-bottom .p-tools button.add-to-cart-button > span::after {
+  content: none !important;
+  display: none !important;
+  background-image: none !important;
+}
+
+/* Narrow cards (< 260px — e.g. 235px tablet 3-col, 177px mobile 2-col): stack cleanly */
+@container lt-pcard (max-width: 259.98px) {
+  body .products.products-block .product .p > .p-in {
+    gap: 0.25rem;
+    padding-block-start: 0.5rem;
+  }
+
+  body .products.products-block .product .p a.name {
+    font-size: 0.875rem;
+  }
+
+  body .products.products-block .product .p .p-in .p-bottom > div,
+  body .products.products-block .product .p .p-in .p-bottom > div[data-micro="offer"],
+  body .products.products-block .p-bottom > div {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "desc"
+      "price"
+      "tools";
+    row-gap: 0.45rem;
+  }
+
+  body .products.products-block .p-bottom .price-final,
+  body .products.products-block .p-bottom .price-final strong {
+    font-size: 1.0625rem;
+  }
+
+  body .products.products-block .product .p .p-in .p-bottom .p-tools,
+  body .products.products-block .product .p .p-in .p-bottom .p-tools form.pr-action,
+  body .products.products-block .product .p .p-in .p-bottom .p-tools .btn,
+  body .products.products-block .product .p .p-in .p-bottom .p-tools .btn.btn-cart,
+  body .products.products-block .product .p .p-in .p-bottom .p-tools button.btn.btn-cart.add-to-cart-button,
+  body .products.products-block .product .p .p-in .p-bottom .p-tools a.btn.btn-cart {
+    inline-size: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 767.98px) {
+  body .products.products-block .product .p > .p-in {
+    gap: 0.25rem;
+    padding-block-start: 0.5rem;
+  }
+
+  body .products.products-block .product .p a.name {
+    font-size: 0.875rem;
+  }
+
+  body .products.products-block .product .p .p-in .p-bottom > div,
+  body .products.products-block .product .p .p-in .p-bottom > div[data-micro="offer"],
+  body .products.products-block .p-bottom > div {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "desc"
+      "price"
+      "tools";
+    row-gap: 0.45rem;
+  }
+
+  body .products.products-block .p-bottom .price-final,
+  body .products.products-block .p-bottom .price-final strong {
+    font-size: 1.0625rem;
+  }
+
+  body .products.products-block .product .p .p-in .p-bottom .p-tools,
+  body .products.products-block .product .p .p-in .p-bottom .p-tools form.pr-action,
+  body .products.products-block .product .p .p-in .p-bottom .p-tools .btn,
+  body .products.products-block .product .p .p-in .p-bottom .p-tools .btn.btn-cart,
+  body .products.products-block .product .p .p-in .p-bottom .p-tools button.btn.btn-cart.add-to-cart-button,
+  body .products.products-block .product .p .p-in .p-bottom .p-tools a.btn.btn-cart {
+    inline-size: 100%;
+    justify-content: center;
+  }
+
+  body .products.products-block .product .p .p-in .p-bottom .p-tools .btn,
+  body .products.products-block .product .p .p-in .p-bottom .p-tools .btn.btn-cart,
+  body .products.products-block .product .p .p-in .p-bottom .p-tools button.btn.btn-cart.add-to-cart-button,
+  body .products.products-block .product .p .p-in .p-bottom .p-tools a.btn.btn-cart {
+    min-block-size: var(--lt-touch-min, 44px);
+  }
+}
+
+@media (pointer: coarse) {
+  body .products.products-block .product .p .p-in .p-bottom .p-tools .btn,
+  body .products.products-block .product .p .p-in .p-bottom .p-tools .btn.btn-cart,
+  body .products.products-block .product .p .p-in .p-bottom .p-tools button.btn.btn-cart.add-to-cart-button,
+  body .products.products-block .product .p .p-in .p-bottom .p-tools a.btn.btn-cart {
+    min-block-size: var(--lt-touch-min, 44px);
   }
 }
