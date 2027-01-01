@@ -6973,3 +6973,158 @@ html body .welcome-wrapper .welcome .lt-hp > .lt-hp-split {
     inline-size: 100%;
   }
 }
+/* ==========================================================================
+   LaTerasa — Patch v6: Final 0px Alignment, CTA Baseline & Mobile Scroll Lock
+   1. Kill remaining 20px inner padding on .benefitBanner / #products-1 (1290px!)
+   2. Align product card .price-final & green Do košíka cleanly on bottom edge
+   3. Mobile (<= 767px): pin .site-name & .cart-count even when body.scrolled,
+      kill 61px white gap above hero, unify ALL sections to x=10, w=370px
+   ========================================================================== */
+
+/* 1. Desktop (>= 768px): remove remaining 20px inset inside .content-wrapper.container */
+@media (min-width: 768px) {
+  html body .content-wrapper.container {
+    padding-inline: 15px !important;
+  }
+
+  html body .content-wrapper.container > .content-wrapper-in,
+  html body .content-wrapper.container > .content-wrapper-in > *,
+  html body .content-wrapper.container #content,
+  html body .content-wrapper.container main#content,
+  html body .content-wrapper.container .content-inner {
+    padding-inline: 0 !important;
+    margin-inline: 0 !important;
+    max-inline-size: none !important;
+  }
+
+  html body .content-wrapper.container .benefitBanner.position--benefitHomepage,
+  html body .content-wrapper.container [id^="products-"],
+  html body .content-wrapper.container .homepage-group-title {
+    inline-size: 100% !important;
+    max-inline-size: none !important;
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+  }
+
+  /* Match Shoptet's inner container wrapper on .content-wrapper-in.before-carousel */
+  html body .content-wrapper.homepage-box.before-carousel .content-wrapper-in > .container,
+  html body .content-wrapper.homepage-box.welcome-wrapper .content-wrapper-in > .container {
+    padding-inline: 15px !important;
+  }
+}
+
+/* 2. Product Card CTA & Price bottom alignment (clean crisp row matching prototype) */
+body .products.products-block .product .p .p-in .p-bottom > div,
+body .products.products-block .product .p .p-in .p-bottom > div[data-micro="offer"],
+body .products.products-block .p-bottom > div {
+  align-items: end !important;
+}
+
+body .products.products-block .product .p .p-in .p-bottom .prices,
+body .products.products-block .p-bottom .prices {
+  align-self: end;
+  padding-block-end: 0.125rem;
+}
+
+body .products.products-block .product .p .p-in .p-bottom .p-tools,
+body .products.products-block .p-bottom .p-tools {
+  align-self: end;
+}
+
+@media (min-width: 768px) {
+  body .products.products-block .product .p .p-in .p-bottom .p-tools .btn.btn-cart,
+  body .products.products-block .product .p .p-in .p-bottom .p-tools button.btn.btn-cart.add-to-cart-button {
+    min-block-size: 40px;
+    padding: 0.5rem 1.05rem;
+  }
+}
+
+/* 3. Mobile (<= 767px): lock logo + cart permanently inside fixed 56px bar,
+      remove 61px white gap above hero, unify ALL sections to x=10, w=370px */
+@media (max-width: 767px) {
+  html body .overall-wrapper {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  html body .content-wrapper.homepage-box.before-carousel {
+    margin-top: 0 !important;
+    padding-top: 8px !important;
+  }
+
+  html body header#header,
+  html body.scrolled header#header,
+  html body.ums_mobile_header_v1--on header#header {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  html body header#header .navigation-wrapper,
+  html body header#header .header-top,
+  html body header#header .navigation-buttons,
+  html body.scrolled header#header .navigation-wrapper,
+  html body.scrolled header#header .header-top,
+  html body.scrolled header#header .navigation-buttons {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  html body header#header .site-name,
+  html body.scrolled header#header .site-name {
+    position: fixed !important;
+    top: 3px !important;
+    inset-block-start: 3px !important;
+    left: 10px !important;
+    inset-inline-start: 10px !important;
+    right: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    height: 50px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    z-index: 998 !important;
+  }
+
+  html body header#header .navigation-buttons a.cart-count,
+  html body header#header .navigation-buttons a.btn.btn-icon.toggle-window.cart-count,
+  html body.scrolled header#header .navigation-buttons a.cart-count {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  /* Kill double horizontal padding on mobile (single 10px outer gutter -> x=10, w=370px) */
+  html body .content-wrapper.homepage-box.before-carousel,
+  html body .content-wrapper.homepage-box.welcome-wrapper,
+  html body .content-wrapper.container {
+    padding-inline: 10px !important;
+    margin-inline: 0 !important;
+    box-sizing: border-box;
+  }
+
+  html body .content-wrapper.homepage-box.before-carousel > .content-wrapper-in,
+  html body .content-wrapper.homepage-box.before-carousel .content-wrapper-in > .container,
+  html body .content-wrapper.homepage-box.welcome-wrapper > .content-wrapper-in,
+  html body .content-wrapper.homepage-box.welcome-wrapper .content-wrapper-in > .container,
+  html body .content-wrapper.homepage-box.welcome-wrapper .container > .welcome-wrapper,
+  html body .content-wrapper.container > .content-wrapper-in,
+  html body .content-wrapper.container > .content-wrapper-in > *,
+  html body .content-wrapper.container #content,
+  html body .content-wrapper.container main#content,
+  html body .banners-row,
+  html body .benefitBanner.position--benefitHomepage,
+  html body [id^="products-"],
+  html body .welcome-wrapper .welcome,
+  html body .welcome-wrapper .lt-hp {
+    padding-inline: 0 !important;
+    margin-inline: 0 !important;
+    inline-size: 100% !important;
+    max-inline-size: none !important;
+    box-sizing: border-box;
+  }
+}
