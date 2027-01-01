@@ -6709,3 +6709,267 @@ body .products.products-block .p-bottom .p-tools button.add-to-cart-button > spa
     min-block-size: var(--lt-touch-min, 44px);
   }
 }
+/* ==========================================================================
+   LaTerasa — Patch v5: Precision Alignment, Inner 800px Kill & Mobile Lock
+   Fixes verified live on @d580202 across 1920 / 1440 / 768 / 390px:
+   1. Center nav#navigation .navigation-in.menu under .site-name (x=75 / x=315)
+   2. Kill Shoptet main-11.less 800px trap on ALL .lt-hp > * children
+   3. Zero 5px desktop & 2.2px mobile horizontal drift across ALL homepage blocks
+   4. Lock mobile (<= 767px) .top-navigation-bar + header#header fixed on scroll
+   5. Fix mobile 390px a.cart-count overlap with Login icon (clean x=204..248)
+   6. Fix 768px tablet top-navigation-bar "OBCHODNÉ PODMIENKY" slight clip
+   ========================================================================== */
+
+/* 1. Desktop (>= 768px): center .top-navigation-bar & nav#navigation inner container */
+@media (min-width: 768px) {
+  html body .top-navigation-bar .container {
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: var(--lt-container-max, 1320px);
+    margin-inline: auto;
+    padding-inline: 15px;
+  }
+
+  html body header#header .header-top {
+    max-inline-size: var(--lt-container-max, 1320px);
+    padding-inline: 15px;
+  }
+
+  /* Mathematically force nav#navigation inner menu to center directly under .site-name */
+  html body header#header nav#navigation,
+  html body nav#navigation {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center;
+    inline-size: 100%;
+    max-inline-size: none;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  html body header#header nav#navigation .navigation-in,
+  html body header#header nav#navigation .navigation-in.menu,
+  html body nav#navigation .navigation-in,
+  html body nav#navigation .navigation-in.menu {
+    float: none !important;
+    position: relative !important;
+    inset-inline: auto !important;
+    flex: 0 1 var(--lt-container-max, 1320px);
+    inline-size: 100%;
+    max-inline-size: var(--lt-container-max, 1320px);
+    margin-inline: auto !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-inline: 15px;
+    box-sizing: border-box;
+  }
+
+  html body nav#navigation .navigation-in.menu ul.menu-level-1 > li:first-child > a {
+    padding-inline-start: 0;
+  }
+
+  /* Zero 5px drift: align .benefitBanner, #products-1, .banners-row & .lt-hp to exact 1290px */
+  html body .content-wrapper.container {
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: var(--lt-container-max, 1320px);
+    margin-inline: auto;
+    padding-inline: 15px !important;
+  }
+
+  html body .content-wrapper.container > .content-wrapper-in,
+  html body .content-wrapper.homepage-box .content-wrapper-in > .container {
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: var(--lt-container-max, 1320px);
+    margin-inline: auto;
+    padding-inline: 15px !important;
+  }
+
+  html body .content-wrapper.container > .content-wrapper-in {
+    padding-inline: 0 !important;
+  }
+
+  html body .banners-row,
+  html body .benefitBanner.position--benefitHomepage,
+  html body [id^="products-"],
+  html body .homepage-box .welcome-wrapper,
+  html body .homepage-box .welcome,
+  html body .homepage-box .lt-hp {
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: none;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+
+/* Tablet 768px-991px: prevent "OBCHODNÉ PODMIENKY" clipping in .top-navigation-bar */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  html body .top-navigation-bar .container {
+    gap: 0.5rem;
+    padding-inline: 15px;
+  }
+
+  html body .top-navigation-bar .top-navigation-contacts,
+  html body .top-navigation-bar .top-navigation-tools,
+  html body .top-navigation-bar .top-navigation-menu {
+    gap: 0.5rem;
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    overflow: visible;
+  }
+
+  html body .top-navigation-bar .top-navigation-menu a,
+  html body .top-navigation-bar .top-navigation-menu-trigger,
+  html body .top-navigation-bar a {
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+}
+
+/* 2. Kill Shoptet main-11.less max-width: 800px trap on ALL .lt-hp direct children */
+html body .welcome-wrapper .welcome > div,
+html body .welcome-wrapper .welcome > div > div,
+html body .welcome-wrapper .welcome .lt-hp,
+html body .welcome-wrapper .welcome .lt-hp > *,
+html body .content-wrapper.homepage-box.welcome-wrapper .lt-hp > * {
+  box-sizing: border-box;
+  max-inline-size: none !important;
+  max-width: none !important;
+  inline-size: 100%;
+  margin-inline: 0;
+}
+
+/* Restore proper grid/flex sizing on .lt-hp children after full-width reset */
+html body .welcome-wrapper .welcome .lt-hp > .lt-hp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+html body .welcome-wrapper .welcome .lt-hp > .lt-hp-cats,
+html body .welcome-wrapper .welcome .lt-hp > .lt-hp-grid-4,
+html body .welcome-wrapper .welcome .lt-hp > .lt-hp-grid-3,
+html body .welcome-wrapper .welcome .lt-hp > .lt-hp-mid-banners,
+html body .welcome-wrapper .welcome .lt-hp > .lt-hp-bundle,
+html body .welcome-wrapper .welcome .lt-hp > .lt-hp-split {
+  inline-size: 100%;
+}
+
+/* 3. Mobile (<= 767px): lock fixed 56px dark bar on scroll + fix Cart/Login overlap */
+@media (max-width: 767px) {
+  html,
+  body,
+  .overall-wrapper {
+    overflow-x: clip;
+  }
+
+  /* Ensure no ancestor transform breaks position: fixed */
+  html body,
+  html body .overall-wrapper {
+    transform: none !important;
+  }
+
+  html body {
+    padding-top: 56px !important;
+    padding-block-start: 56px !important;
+  }
+
+  html body .top-navigation-bar,
+  html body.scrolled .top-navigation-bar,
+  html body.ums_mobile_header_v1--on .top-navigation-bar {
+    position: fixed !important;
+    top: 0 !important;
+    inset-block-start: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    inset-inline: 0 !important;
+    height: 56px !important;
+    block-size: 56px !important;
+    min-height: 56px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: var(--lt-dark-bg, #0a0a0a) !important;
+    transform: none !important;
+    z-index: 995 !important;
+  }
+
+  html body header#header,
+  html body.scrolled header#header,
+  html body.ums_mobile_header_v1--on header#header {
+    position: fixed !important;
+    top: 50px !important;
+    inset-block-start: 50px !important;
+    left: 0 !important;
+    right: 0 !important;
+    inset-inline: 0 !important;
+    height: 0 !important;
+    block-size: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: visible !important;
+    pointer-events: none !important;
+    transform: none !important;
+    z-index: 996 !important;
+  }
+
+  /* Clean 44px slot for cart directly LEFT of Search/Login/Hamburger (ZERO overlap!) */
+  html body header#header .navigation-buttons a.cart-count,
+  html body header#header .navigation-buttons a.btn.btn-icon.toggle-window.cart-count {
+    position: fixed !important;
+    top: 6px !important;
+    inset-block-start: 6px !important;
+    right: 142px !important;
+    inset-inline-end: 142px !important;
+    left: auto !important;
+    inset-inline-start: auto !important;
+    width: 44px !important;
+    inline-size: 44px !important;
+    min-width: 44px !important;
+    min-inline-size: 44px !important;
+    max-width: 44px !important;
+    height: 44px !important;
+    block-size: 44px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    pointer-events: auto !important;
+    z-index: 998 !important;
+  }
+
+  html body header#header .navigation-buttons a.cart-count .cart-price {
+    display: none !important;
+  }
+
+  html body .top-navigation-bar .responsive-tools {
+    gap: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    z-index: 997;
+  }
+
+  /* Mobile uniform 10px side gutter on EVERY homepage section */
+  html body .content-wrapper.homepage-box > .content-wrapper-in,
+  html body .content-wrapper.container,
+  html body .content-wrapper.homepage-box.welcome-wrapper .container,
+  html body .content-wrapper.homepage-box.before-carousel .content-wrapper-in {
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: none;
+    margin-inline: 0;
+    padding-inline: 10px !important;
+  }
+
+  html body .content-wrapper.homepage-box.welcome-wrapper .container .welcome-wrapper,
+  html body .content-wrapper.homepage-box.before-carousel .banners-row,
+  html body .benefitBanner.position--benefitHomepage,
+  html body [id^="products-"],
+  html body .welcome-wrapper .welcome,
+  html body .welcome-wrapper .lt-hp {
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+    inline-size: 100%;
+  }
+}
