@@ -7191,3 +7191,128 @@ body .products.products-block .p-bottom .p-tools {
     padding-block: 4px;
   }
 }
+/* ==========================================================================
+   LaTerasa — Patch v8: Kill Mobile Scroll-Transform & Hamburger Dark Square
+   1. Neutralize transform/translate/filter/clip/transition on ALL mobile
+      header ancestors so Shoptet ums_mobile_header_v1 cannot slide .site-name
+      or a.cart-count to negative y coordinates during scroll.
+   2. Force hamburger button & all inner nodes/pseudo-elements flat transparent.
+   ========================================================================== */
+@media (max-width: 767px) {
+  html,
+  html body,
+  html body .overall-wrapper,
+  html body header#header,
+  html body header#header .navigation-wrapper,
+  html body header#header .header-top,
+  html body header#header .navigation-buttons,
+  html body header#header .site-name,
+  html body header#header .navigation-buttons a.cart-count {
+    transform: none !important;
+    translate: none !important;
+    rotate: none !important;
+    scale: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    perspective: none !important;
+    contain: none !important;
+    clip-path: none !important;
+    will-change: auto !important;
+  }
+
+  /* Keep inverted logo sharp directly (filter on <img> only, never parent!) */
+  html body header#header .site-name img {
+    filter: invert(1) !important;
+  }
+
+  /* Kill Shoptet scroll hide/slide rules on header wrappers & children */
+  html body header#header,
+  html body[class] header#header,
+  html body header#header .navigation-wrapper,
+  html body header#header .header-top,
+  html body header#header .navigation-buttons {
+    visibility: visible !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+    transition: none !important;
+  }
+
+  html body header#header .site-name,
+  html body[class] header#header .site-name,
+  html body header#header .site-name a {
+    position: fixed !important;
+    top: 3px !important;
+    inset-block-start: 3px !important;
+    left: 10px !important;
+    inset-inline-start: 10px !important;
+    right: auto !important;
+    bottom: auto !important;
+    height: 50px !important;
+    block-size: 50px !important;
+    display: flex !important;
+    align-items: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 1010 !important;
+    pointer-events: auto !important;
+    transition: none !important;
+  }
+
+  html body header#header .navigation-buttons,
+  html body[class] header#header .navigation-buttons {
+    display: block !important;
+    position: static !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html body header#header .navigation-buttons a.cart-count,
+  html body[class] header#header .navigation-buttons a.cart-count,
+  html body header#header .navigation-buttons a.btn.btn-icon.toggle-window.cart-count {
+    position: fixed !important;
+    top: 6px !important;
+    inset-block-start: 6px !important;
+    right: 142px !important;
+    inset-inline-end: 142px !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: 44px !important;
+    height: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 1010 !important;
+    pointer-events: auto !important;
+    transition: none !important;
+  }
+
+  /* Kill dark-grey square background on mobile hamburger button completely */
+  html body .top-navigation-bar .responsive-tools *,
+  html body .top-navigation-bar .responsive-tools *::before,
+  html body .top-navigation-bar .responsive-tools *::after,
+  html body .top-navigation-bar [data-testid="hamburgerMenu"],
+  html body .top-navigation-bar [data-testid="hamburgerMenu"]::before,
+  html body .top-navigation-bar [data-testid="hamburgerMenu"]::after,
+  html body .top-navigation-bar [data-target="navigation"],
+  html body .top-navigation-bar [data-target="navigation"]::before,
+  html body .top-navigation-bar [data-target="navigation"]::after {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  html body .top-navigation-bar [data-testid="hamburgerMenu"],
+  html body .top-navigation-bar [data-target="navigation"] {
+    color: #ffffff !important;
+  }
+}
